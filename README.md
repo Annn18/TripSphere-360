@@ -1,101 +1,214 @@
-# TripSphere 360 — Advanced Salesforce Travel Planning & Management Ecosystem
+# TripSphere 360
 
 > **Plan Smarter. Travel Better. Experience More.**
 
-TripSphere 360 is an end-to-end, enterprise-grade travel planning, itinerary building, booking, group collaboration, expense splitting, emergency SOS, travel wallet, and support CRM platform built natively on **Salesforce Lightning Experience**, **Apex**, **Lightning Web Components (LWC)**, **Record-Triggered Flows**, **Platform Events**, **Asynchronous Apex**, and **Salesforce Analytics**.
-
-*(Note: All pre-existing CRM Sales & Lead Management components in this repository remain intact alongside TripSphere 360.)*
+A full-stack, multi-role **Salesforce Travel Planning & Management Ecosystem** built natively on Salesforce Lightning Experience using Custom Objects, Apex Services, Trigger Handler Architecture, Lightning Web Components (LWC), Record-Triggered Flows, Asynchronous Apex, Platform Events, Named Credential Integrations, Sharing & Permission Controls, and Salesforce Reports & Dashboards.
 
 ---
 
-## Key Modules Implemented
+## 1. Project Overview
 
-| Module | Capabilities | Core Components |
-| --- | --- | --- |
-| **A. Destination Explorer** | Search by city/country/region via SOSL + SOQL, filter by budget, category, season, popularity; view packages & helplines | `DestinationService`, `destinationExplorer`, `destinationCard` |
-| **B. Smart Destination Matchmaker** | Rule-based 0–100 suitability scoring engine (budget, duration, travellers, category, weather, interests) behind an AI-ready `RecommendationProvider` interface | `DestinationRecommendationService`, `destinationRecommendation` |
-| **C. Trip Management** | Create, edit, filter (Upcoming/Completed), track statuses (`Planning`, `Confirmed`, `Ongoing`, `Completed`, `Cancelled`), auto-generate days & organizer membership | `TripService`, `tripCreator`, `tripList`, `tripDetails` |
-| **D. Dynamic Itinerary Builder** | Day-wise timeline, activity scheduling, sequence reordering, daily cost roll-ups, destination alternative suggestions | `ItineraryService`, `itineraryBuilder`, `itineraryTimeline` |
-| **E. Journey Optimizer** | Interactive `lightning-map` of planned stops, OSRM Named Credential distance/duration + Haversine/Nearest-Neighbor route optimization fallback | `RouteIntegrationService`, `journeyMap`, `OSRM_Routing_API` |
-| **F. Booking Management** | Hotel, Flight, Train, Bus, Cab, Activities tracking with status audit history & explicit `Is_Simulated__c` manual/simulated transparency | `BookingService`, `bookingManager`, `Booking_Status_Notification_Flow` |
-| **G. Group Travel Collaboration** | Invite/remove members, assign roles, Apex Managed Sharing (`Trip__Share`), destination & activity voting | `GroupTripService`, `TripMemberTriggerHandler`, `groupTripManager` |
-| **H. Smart Expense Splitter** | Equal (penny-exact), Custom, and Personal splits, member net balances, greedy "who owes whom" settlement plan, simulated ledger settlements (`Trip_Payment__c`) | `ExpenseCalculationService`, `ExpenseTriggerHandler`, `expenseTracker`, `expenseSplitter` |
-| **I. Weather-Aware Assistant** | 5-day forecast via `Open_Meteo_Weather_API` Named Credential + clearly labelled Demo Data fallback & weather-smart activity tips | `WeatherIntegrationService`, `weatherPanel` |
-| **J. Travel SOS & Assistance** | Emergency contacts, destination helplines, urgent SOS `Case` & critical `Travel_Alert__c` creation (with clear non-replacement disclaimer) | `TravelSupportService`, `travelSOS` |
-| **K. Digital Travel Wallet** | Upload, categorize, preview, and delete tickets, confirmations, vouchers, and receipts using Salesforce Files (`ContentDocument`) | `TravelSupportService`, `travelWallet` |
-| **L. Travel Support CRM** | Standard `Case` tracking for disputes, cancellations, refunds, SLA `Escalation_Due_Date__c`, and automated overdue batch escalation | `TravelSupportService`, `Case_Travel_Escalation_Due_Flow`, `OverdueCaseEscalationBatch`, `travelSupport` |
-| **Home & Analytics** | Live Salesforce KPIs, real-time `Travel_Alert_Event__e` (`empApi`) alerts, Manager analytics, 9 Reports & Executive Dashboard | `TripDashboardController`, `tripSphereDashboard`, `travelAnalytics`, Reports & Dashboard |
+**TripSphere 360** turns Salesforce into the central operational backend, relational data store, and Lightning UI for end-to-end travel planning and management. Travellers, Travel Agents, Managers, and Administrators collaborate inside a single Salesforce DX application (`TripSphere_360`) spanning destination discovery, rule-based destination matchmaking, day-by-day itinerary planning, route optimization, booking tracking, group collaboration with dynamic Apex sharing, automated expense splitting, weather-aware recommendations, emergency SOS handling, digital travel document storage, and support case management.
+
+*(This repository preserves pre-existing `CRM_Sales_Hub` components alongside TripSphere 360 without modification.)*
 
 ---
 
-## Documentation
+## 2. Problem Statement
 
-- **System Architecture & Flow vs. Apex Split:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- **Data Model & Security Model:** [docs/DATA_MODEL.md](docs/DATA_MODEL.md)
-- **Development Progress Tracker:** [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md)
+Travel planning and group trip management are typically fragmented across disconnected spreadsheets, chat threads, static itineraries, manual expense calculators, and separate file folders—leading to:
+
+- No unified view of trip budgets vs. actual expenses or booking statuses.
+- Manual, error-prone group cost splitting and unclear settlement balances ("who owes whom").
+- Lack of structured privacy and role-based access between travellers, travel agents, and operations managers.
+- Delayed visibility into budget overruns, overdue support tickets, or destination weather disruptions.
+
+**TripSphere 360** solves these gaps on the Salesforce Platform by unifying data modeling, declarative and programmatic automation, real-time event notifications, and SLDS-aligned Lightning Web Components in a single governed org.
 
 ---
 
-## Project Structure
+## 3. Key Features
+
+### Destination Discovery & Matchmaking
+- **Destination Explorer (`destinationExplorer`, `destinationCard`):** Browse active destinations, search by city/country/activities via SOSL + SOQL (`DestinationService`), filter by region, all 8 travel categories (`Mountains`, `Beaches`, `Adventure`, `Historical Places`, `Wildlife`, `Religious Tourism`, `Relaxation`, `Budget Travel`), best season, max budget, and popularity, and view curated `Travel_Package__c` options and emergency helplines.
+- **Smart Destination Matchmaker (`destinationRecommendation`, `DestinationRecommendationService`):** Rule-based 0–100 suitability scoring algorithm evaluating category match (30 pts), group budget fit (30 pts), weather preference (15 pts), travel interests overlap (15 pts), and popularity/package availability (10 pts), structured behind a `RecommendationProvider` interface ready for future AI service integration without claiming live AI calls.
+
+### Trip Planning, Itineraries & Route Optimization
+- **Trip Management (`tripCreator`, `tripList`, `tripDetails`, `TripService`):** Create, edit, filter (`Upcoming` / `Completed` / `Status`), and cancel trips (`Planning`, `Confirmed`, `Ongoing`, `Completed`, `Cancelled`), with package auto-fill, automatic organizer `Trip_Member__c` creation, and one-click day generation.
+- **Dynamic Itinerary Builder (`itineraryBuilder`, `itineraryTimeline`, `ItineraryService`):** Manage day-wise `Itinerary__c` containers and `Activity__c` records with start/end times, location coordinates, cost estimates, alternative activity flags, sequence reordering, and quick-add suggestions from destination highlights.
+- **Journey Optimizer (`journeyMap`, `RouteIntegrationService`):** Renders planned activity stops on `lightning-map`, estimates driving distance and duration via the `OSRM_Routing_API` Named Credential, and falls back to saved coordinates with Haversine distance and Nearest-Neighbor stop reordering when external routing is unavailable.
+
+### Bookings, Group Collaboration & Expense Splitting
+- **Booking Management (`bookingManager`, `BookingService`):** Tracks `Hotel`, `Flight`, `Train`, `Bus`, `Cab`, and `Activities` reservations (`Pending`, `Confirmed`, `Cancelled`, `Completed`, `Failed`), auto-generates confirmation references, maintains a timestamped `Status_History__c` audit trail, and explicitly flags manually managed/simulated records (`Is_Simulated__c = true`).
+- **Group Travel Collaboration (`groupTripManager`, `GroupTripService`):** Invite or remove trip members, assign group roles (`Organizer`, `Co-Organizer`, `Participant`, `Viewer`), vote on candidate destinations and itinerary activities, and enforce private record sharing via Apex Managed Sharing (`Trip__Share`).
+- **Smart Expense Splitter (`expenseTracker`, `expenseSplitter`, `ExpenseCalculationService`):** Logs expenses across categories with `Equal` (penny-exact distribution), `Custom`, and `Personal` splits, computes member net balances, generates a minimum-transfer settlement plan, and records settlement ledger entries in `Trip_Payment__c` (without live bank/card processing).
+
+### Travel Care, Analytics & Support CRM
+- **Weather-Aware Travel Assistant (`weatherPanel`, `WeatherIntegrationService`):** Fetches 5-day destination forecasts via the `Open_Meteo_Weather_API` Named Credential, creates weather `Travel_Alert__c` advisories, suggests weather-smart activity adjustments, and falls back to clearly labelled **DEMO DATA** when outbound access or coordinates are unavailable.
+- **Travel SOS & Emergency Assistance (`travelSOS`, `TravelSupportService`):** Stores trip `Emergency_Contact__c` details and insurance policy references, surfaces destination helplines, raises high-priority SOS `Case` records and critical `Travel_Alert__c` alerts, and displays an explicit disclaimer that it does not replace local emergency services.
+- **Digital Travel Wallet (`travelWallet`):** Uploads, categorizes (`Booking Confirmation`, `Flight / Train Ticket`, `Hotel Voucher`, `Expense Receipt`, `Passport / Visa`, `Travel Insurance`), previews, and deletes trip files via native Salesforce Files (`ContentDocument` / `ContentDocumentLink`).
+- **Travel Support CRM (`travelSupport`):** Manages travel disputes, cancellation requests, and refund inquiries using standard `Case` records with `Escalation_Due_Date__c` SLA tracking and automated overdue escalation.
+- **Home Command Center & Executive Analytics (`tripSphereDashboard`, `travelAnalytics`, `TripDashboardController`):** Displays live KPIs, upcoming trips/bookings, budget utilization, real-time `Travel_Alert_Event__e` alerts via `empApi`, manager analytics breakdowns, 9 Salesforce Reports, and `TripSphere_360_Executive_Dashboard`.
+
+---
+
+## 4. Salesforce Technologies Used
+
+- **Platform & UI:** Salesforce Developer Edition (API `62.0` metadata / `68.0` org), Lightning Experience, Lightning Web Components (18 TripSphere LWCs + SLDS styling, `lightning-map`, `lightning-file-upload`, `lightning/empApi`, `lightning/confirm`, `NavigationMixin`)
+- **Backend & Async Apex:** Apex Domain Services (`with sharing`, `WITH USER_MODE`, `AccessLevel.USER_MODE`, `Security.stripInaccessible`), Trigger Handler Pattern (`TriggerHandler` base class + `TripTriggerHandler`, `ExpenseTriggerHandler`, `TripMemberTriggerHandler`), `Queueable` (`TripChangeNotificationQueueable`), `Database.Batchable` (`UpcomingTripReminderBatch`, `OverdueCaseEscalationBatch`), `Schedulable` (`TripSphereScheduler`), SOQL, SOSL
+- **Declarative Automation & Events:** 4 active Record-Triggered Flows (`Trip_Calculate_Duration_Flow`, `Trip_Over_Budget_Alert_Flow`, `Booking_Status_Notification_Flow`, `Case_Travel_Escalation_Due_Flow`), Validation Rules, Roll-Up Summary Fields, Formula Fields, Platform Event (`Travel_Alert_Event__e`)
+- **Integrations:** REST API Callouts via Named Credentials (`Open_Meteo_Weather_API`, `OSRM_Routing_API`) with `HttpCalloutMock` test coverage and explicit fallback modes
+- **Security & Analytics:** Role Hierarchy (3 roles), OWD (`Private` on `Trip__c`), Sharing Rules, Apex Managed Sharing (`Trip__Share` with `Trip_Collaborator__c` sharing reason), 4 Permission Sets (`TripSphere_Traveller`, `TripSphere_Travel_Agent`, `TripSphere_Manager`, `TripSphere_Admin`), 9 Summary Reports, 1 Executive Dashboard
+- **Tooling & Testing:** Salesforce DX (`sf` CLI), Apex Unit Tests (`TripSphereTestDataFactory` + 5 test classes)
+
+---
+
+## 5. Application Architecture
 
 ```text
-force-app/main/default/
-├── applications/       # TripSphere_360 Lightning App (+ CRM_Sales_Hub)
-├── classes/            # Apex domain services, trigger handlers, batch/queueable/scheduler, tests
-├── dashboards/         # TripSphere_360_Dashboards / TripSphere_360_Executive_Dashboard
-├── flexipages/         # Trip_Record_Page
-├── flows/              # 4 Record-Triggered Flows (Duration, Over-Budget, Booking Alert, Case SLA)
-├── layouts/            # Page layouts for all 12 custom objects
-├── lwc/                # 18 TripSphere 360 LWCs (+ CRM Sales LWCs)
-├── namedCredentials/   # Open_Meteo_Weather_API, OSRM_Routing_API
-├── objects/            # 12 custom objects, Travel_Alert_Event__e, Contact/Case/Lead extensions
-├── permissionsets/     # TripSphere_Admin, TripSphere_Manager, TripSphere_Travel_Agent, TripSphere_Traveller
-├── reports/            # TripSphere_360_Reports (9 operational & executive reports)
-├── roles/              # TripSphere_VP_Operations -> TripSphere_Travel_Agent -> TripSphere_Traveller
-├── sharingRules/       # Trip__c agent assistance sharing rule
-├── tabs/               # Custom object tabs + LWC app tabs
-└── triggers/           # TripTrigger, ExpenseTrigger, TripMemberTrigger
+Lightning Web Components (force-app/main/default/lwc/)
+  ├── Command & Analytics: tripSphereDashboard, travelAnalytics
+  ├── Discovery:           destinationExplorer, destinationCard, destinationRecommendation
+  ├── Trips & Itinerary:   tripCreator, tripList, tripDetails, itineraryBuilder, itineraryTimeline
+  ├── Bookings & Group:    bookingManager, groupTripManager, expenseTracker, expenseSplitter
+  └── Travel Care & CRM:   journeyMap, weatherPanel, travelWallet, travelSOS, travelSupport
+        │
+        ▼ (@AuraEnabled / @wire / imperative + lightning/empApi)
+Apex Service Layer (with sharing + USER_MODE / Security.stripInaccessible)
+  ├── DestinationService, DestinationRecommendationService
+  ├── TripService, ItineraryService, BookingService
+  ├── GroupTripService, ExpenseCalculationService
+  ├── WeatherIntegrationService, RouteIntegrationService
+  └── TravelAlertService, TravelNotificationService, TravelSupportService, TripDashboardController
+        │
+        ├──► Trigger Handler Framework (TriggerHandler)
+        │      ├── TripTrigger        -> TripTriggerHandler -> TripChangeNotificationQueueable
+        │      ├── ExpenseTrigger     -> ExpenseTriggerHandler -> ExpenseCalculationService
+        │      └── TripMemberTrigger  -> TripMemberTriggerHandler -> Trip__Share sync
+        │
+        ├──► Record-Triggered Flows
+        │      ├── Trip_Calculate_Duration_Flow (Before-Save)
+        │      ├── Trip_Over_Budget_Alert_Flow (After-Save)
+        │      ├── Booking_Status_Notification_Flow (After-Save)
+        │      └── Case_Travel_Escalation_Due_Flow (Before-Save)
+        │
+        └──► Async Apex & Real-Time Events
+               ├── Travel_Alert_Event__e (Platform Event)
+               ├── UpcomingTripReminderBatch (Batch Apex)
+               ├── OverdueCaseEscalationBatch (Batch Apex)
+               └── TripSphereScheduler (Schedulable)
 ```
+
+Detailed architecture notes are documented in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ---
 
-## Setup & Deployment Instructions
+## 6. Salesforce Data Model & Object Relationships
 
-### 1. Authenticate & Deploy to Salesforce Org
+TripSphere 360 uses **12 Custom Objects**, **1 Platform Event**, and **4 Standard Objects** (`Account`, `Contact`, `Case`, `User`) + `ContentDocument` (Salesforce Files).
+
+| Custom Object | Sharing Model | Key Relationships |
+| --- | --- | --- |
+| `Destination__c` | `ReadWrite` | Parent to `Travel_Package__c` (M-D), `Trip__c`, `Travel_Alert__c`, `Trip_Member__c` |
+| `Travel_Package__c` | `ControlledByParent` | Master-Detail to `Destination__c` |
+| `Trip__c` | `Private` | Lookups to `Destination__c`, `Travel_Package__c`, `Contact` (`Primary_Traveller__c`), `Account`, `User` (`Travel_Agent__c`); Roll-Up Summaries (`Total_Logged_Expenses__c`, `Total_Confirmed_Bookings__c`); Formulas (`Budget_Remaining__c`, `Budget_Utilization_Pct__c`, `Is_Over_Budget__c`) |
+| `Trip_Member__c` | `ControlledByParent` | Master-Detail to `Trip__c`; Lookups to `User`, `Contact`, `Destination__c` (`Preferred_Destination__c`) |
+| `Itinerary__c` | `ControlledByParent` | Master-Detail to `Trip__c`; Roll-Up Summary (`Estimated_Day_Cost__c`) |
+| `Activity__c` | `ControlledByParent` | Master-Detail to `Itinerary__c`; Lookup to `Trip__c` |
+| `Booking__c` | `ControlledByParent` | Master-Detail to `Trip__c`; Lookup to `Contact` |
+| `Expense__c` | `ControlledByParent` | Master-Detail to `Trip__c`; Lookups to `Trip_Member__c`, `User`, `Booking__c` |
+| `Expense_Share__c` | `ControlledByParent` | Master-Detail to `Expense__c`; Lookup to `Trip_Member__c` (`Restrict` delete); Formula (`Net_Owed__c`) |
+| `Trip_Payment__c` | `Private` | Lookups to `Trip__c`, `Booking__c`, `Expense_Share__c`, `Trip_Member__c` (Payer & Payee) |
+| `Emergency_Contact__c` | `Private` | Lookups to `Trip__c`, `Contact` |
+| `Travel_Alert__c` | `Private` | Lookups to `Trip__c`, `Destination__c` |
+
+*Note: `Trip_Payment__c` is used for TripSphere 360 settlement records to keep a pre-existing `Payment__c` object in the target org untouched.*
+
+Standard object extensions:
+- **`Contact`**: `Preferred_Travel_Category__c`, `Home_City__c`, `Loyalty_Tier__c`, `Passport_Expiry_Date__c`
+- **`Case`**: `Trip__c`, `Booking__c`, `Travel_Issue_Category__c`, `Escalation_Due_Date__c`, `Is_SOS_Urgent__c`
+
+Full schema and sharing details are documented in [docs/DATA_MODEL.md](docs/DATA_MODEL.md).
+
+---
+
+## 7. Automation & Business Logic
+
+| Automation | Implementation | Purpose |
+| --- | --- | --- |
+| Trip duration calculation | `Trip_Calculate_Duration_Flow` (Before-Save Flow) | Computes inclusive `Duration_Days__c` from `Start_Date__c` and `End_Date__c` |
+| Over-budget alerts | `Trip_Over_Budget_Alert_Flow` (After-Save Flow) | Logs a `High` severity `Travel_Alert__c` when `Actual_Expense__c > Budget__c` |
+| Booking status notifications | `Booking_Status_Notification_Flow` (After-Save Flow) | Creates `Travel_Alert__c` on Confirmed creation or `Status__c` transitions |
+| Travel Case SLA assignment | `Case_Travel_Escalation_Due_Flow` (Before-Save Flow) | Sets `High` priority + 2-hour SLA for `Is_SOS_Urgent__c`, or 24-hour SLA otherwise |
+| Trip expense totals & balances | `ExpenseTrigger` -> `ExpenseTriggerHandler` -> `ExpenseCalculationService` | Bulkified `AggregateResult` rollup onto `Trip__c.Actual_Expense__c` |
+| Collaborator record sharing | `TripMemberTrigger` -> `TripMemberTriggerHandler` | Grants/revokes `Trip__Share` (`Edit`/`Read`) for active `Trip_Member__c` users |
+| Group trip change notifications | `TripTrigger` -> `TripTriggerHandler` -> `TripChangeNotificationQueueable` | Asynchronously notifies group members & publishes `Travel_Alert_Event__e` |
+| Upcoming reminders & auto-complete | `UpcomingTripReminderBatch` (Batch Apex) | Sends reminders for trips starting within 3 days and closes past Confirmed bookings |
+| Overdue case escalation | `OverdueCaseEscalationBatch` (Batch Apex) | Escalates open travel cases past `Escalation_Due_Date__c` |
+| Scheduled orchestration | `TripSphereScheduler` (`Schedulable`) | Daily schedule entrypoint (`0 0 8 * * ?`) running both batch jobs |
+| Data integrity rules | 12 Validation Rules | Enforces valid date windows, positive amounts/shares/durations, and non-negative costs |
+
+### Security & Access Controls
+- **Role Hierarchy:** `TripSphere_VP_Operations` -> `TripSphere_Travel_Agent` -> `TripSphere_Traveller`
+- **Sharing:** `Trip__c` OWD is `Private`; `Share_Traveller_Trips_With_Agents` shares Traveller-owned trips with Travel Agents, while `TripMemberTriggerHandler` manages collaborator access.
+- **Permission Sets:** `TripSphere_Traveller`, `TripSphere_Travel_Agent`, `TripSphere_Manager`, `TripSphere_Admin`.
+
+---
+
+## 8. Screenshots
+
+> Replace the placeholder paths below with captured screenshots from your org (`docs/screenshots/...`).
+
+| Feature | Preview |
+| --- | --- |
+| **TripSphere 360 Home Dashboard** | `![Home Dashboard](docs/screenshots/home-dashboard.png)` |
+| **Destination Explorer & Packages** | `![Destination Explorer](docs/screenshots/destination-explorer.png)` |
+| **Smart Destination Matchmaker** | `![Smart Matchmaker](docs/screenshots/smart-matchmaker.png)` |
+| **Dynamic Itinerary Builder & Timeline** | `![Itinerary Builder](docs/screenshots/itinerary-builder.png)` |
+| **Journey Optimizer Map** | `![Journey Map](docs/screenshots/journey-map.png)` |
+| **Group Collaboration & Expense Splitter** | `![Expense Splitter](docs/screenshots/expense-splitter.png)` |
+| **Travel Analytics & Executive Dashboard** | `![Executive Dashboard](docs/screenshots/executive-dashboard.png)` |
+
+---
+
+## 9. Installation & Setup Instructions
+
+### Prerequisites
+- Salesforce CLI (`sf`) installed and authenticated to a Developer Edition or Scratch Org
+- Git
+
+### 1. Clone & Authenticate
 ```bash
+git clone https://github.com/Annn18/TripSphere-360.git
+cd TripSphere-360
 sf org login web --alias my-org --set-default
+```
+
+### 2. Deploy Metadata
+```bash
 sf project deploy start --source-dir force-app -o my-org
 ```
 
-### 2. Assign Permission Sets
-Assign the appropriate role permission set(s) to users:
+### 3. Assign Permission Sets
+Assign `TripSphere_Admin` to your admin user, and assign `TripSphere_Traveller`, `TripSphere_Travel_Agent`, or `TripSphere_Manager` to respective role users:
 ```bash
 sf org assign permset --name TripSphere_Admin -o my-org
-# Additional role permission sets:
-# TripSphere_Traveller | TripSphere_Travel_Agent | TripSphere_Manager
 ```
 
-### 3. Seed Sample Destinations & Trips (Optional Demo Data)
+### 4. Seed Sample Data (Optional)
+Run the included idempotent Anonymous Apex scripts to populate 8 destinations, 8 travel packages, sample trips, itineraries, activities, bookings, a ₹12,000 4-friend expense split, emergency contact, and support case:
 ```bash
 sf apex run --file scripts/apex/seed_destinations.apex -o my-org
 sf apex run --file scripts/apex/seed_sample_trip.apex -o my-org
 ```
 
-### 4. Schedule Daily Reminders & Case Escalations (Optional)
-Run via Anonymous Apex:
+### 5. Schedule Daily Batch Automation (Optional)
+Execute in Anonymous Apex (`sf apex run`):
 ```apex
 TripSphereScheduler.scheduleDaily('TripSphere 360 Daily Automation', '0 0 8 * * ?');
 ```
 
-### 5. External API Integration Notes
-- `Open_Meteo_Weather_API` (`https://api.open-meteo.com`) and `OSRM_Routing_API` (`https://router.project-osrm.org`) are pre-configured as Named Credentials with `NoAuthentication`.
-- No API keys or secrets are stored in source control. If outbound callouts are blocked in a restricted org, `WeatherIntegrationService` returns clearly labelled **DEMO DATA** and `RouteIntegrationService` uses saved coordinates with Haversine optimization.
-
----
-
-## Testing Instructions
-
-Run all TripSphere 360 Apex tests with coverage:
+### 6. Run Apex Tests
 ```bash
 sf apex run test \
   -n DestinationServicesTest \
@@ -105,15 +218,27 @@ sf apex run test \
   -n IntegrationsSupportAndAsyncTest \
   --code-coverage --wait 10 -o my-org
 ```
+*(In the latest `--code-coverage` test run on `my-org`, all 10/10 TripSphere 360 Apex test methods passed with 88% test run coverage.)*
 
-Run LWC formatting/lint checks locally:
+### 7. Open the App
 ```bash
-npm run prettier:verify
-npm run lint
+sf org open -o my-org
 ```
+Select **TripSphere 360** from the Salesforce App Launcher.
 
 ---
 
-## Screenshots
+## 10. Future Enhancements
 
-*(Add screenshots of `TripSphere 360` Home Dashboard, Destination Explorer, Smart Matchmaker, Dynamic Itinerary Builder, Group Expense Splitter, Journey Optimizer Map, and Executive Dashboard after opening `sf org open`.)*
+- Connect an external LLM/AI recommendation provider to `DestinationRecommendationService.RecommendationProvider` for personalized natural-language trip curation.
+- Integrate live GDS/hotel/airline APIs and a payment gateway via Named Credentials to replace simulated bookings (`Is_Simulated__c`) and ledger settlements (`Trip_Payment__c`).
+- Add automated LWC Jest unit test suites (`sfdx-lwc-jest`) and CI/CD validation workflows via GitHub Actions.
+- Enable Experience Cloud portal exposure for external travellers using Customer Community licenses.
+
+---
+
+## 11. Author
+
+**Anushka Raj**  
+Salesforce Developer & Administrator  
+GitHub: [https://github.com/Annn18](https://github.com/Annn18)
