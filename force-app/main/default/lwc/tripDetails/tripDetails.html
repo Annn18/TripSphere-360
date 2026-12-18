@@ -1,0 +1,108 @@
+<template>
+    <div class="ts-trip-details">
+        <template lwc:if={isLoading}>
+            <div class="ts-spinner-wrap">
+                <lightning-spinner alternative-text="Loading trip workspace" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:if={errorMessage}>
+            <div class="ts-error-banner" role="alert">{errorMessage}</div>
+        </template>
+
+        <template lwc:if={hasTrip}>
+            <header class="ts-td-hero">
+                <div>
+                    <span class="ts-td-status">{trip.Status__c}</span>
+                    <h1 class="ts-td-title">{trip.Name}</h1>
+                    <p class="ts-td-sub">
+                        {destinationName} • {trip.Start_Date__c} to {trip.End_Date__c} ({trip.Duration_Days__c} days) • {trip.Number_of_Travellers__c} traveller(s)
+                    </p>
+                </div>
+                <div class="ts-td-kpis">
+                    <div class="ts-td-kpi">
+                        <span class="ts-td-kpi__lbl">Budget</span>
+                        <span class="ts-td-kpi__val">
+                            <lightning-formatted-number value={trip.Budget__c} format-style="currency" currency-code="INR" maximum-fraction-digits="0"></lightning-formatted-number>
+                        </span>
+                    </div>
+                    <div class="ts-td-kpi">
+                        <span class="ts-td-kpi__lbl">Actual Spent</span>
+                        <span class="ts-td-kpi__val">
+                            <lightning-formatted-number value={trip.Actual_Expense__c} format-style="currency" currency-code="INR" maximum-fraction-digits="0"></lightning-formatted-number>
+                        </span>
+                    </div>
+                    <div class="ts-td-kpi">
+                        <span class="ts-td-kpi__lbl">Remaining</span>
+                        <span class="ts-td-kpi__val">
+                            <lightning-formatted-number value={trip.Budget_Remaining__c} format-style="currency" currency-code="INR" maximum-fraction-digits="0"></lightning-formatted-number>
+                        </span>
+                    </div>
+                </div>
+            </header>
+
+            <lightning-tabset variant="scoped">
+                <lightning-tab label="Itinerary Builder" icon-name="utility:event">
+                    <c-itinerary-builder trip-id={effectiveTripId}></c-itinerary-builder>
+                </lightning-tab>
+                <lightning-tab label="Bookings" icon-name="utility:checkin">
+                    <c-booking-manager trip-id={effectiveTripId}></c-booking-manager>
+                </lightning-tab>
+                <lightning-tab label="Group Collaboration" icon-name="utility:groups">
+                    <c-group-trip-manager trip-id={effectiveTripId}></c-group-trip-manager>
+                </lightning-tab>
+                <lightning-tab label="Expenses &amp; Split" icon-name="utility:moneybag">
+                    <c-expense-tracker trip-id={effectiveTripId}></c-expense-tracker>
+                </lightning-tab>
+                <lightning-tab label="Journey Map" icon-name="utility:location">
+                    <c-journey-map trip-id={effectiveTripId}></c-journey-map>
+                </lightning-tab>
+                <lightning-tab label="Weather" icon-name="utility:sunny">
+                    <c-weather-panel trip-id={effectiveTripId}></c-weather-panel>
+                </lightning-tab>
+                <lightning-tab label="Travel Wallet" icon-name="utility:open_folder">
+                    <c-travel-wallet trip-id={effectiveTripId}></c-travel-wallet>
+                </lightning-tab>
+                <lightning-tab label="SOS &amp; Emergency" icon-name="utility:warning">
+                    <c-travel-s-o-s trip-id={effectiveTripId}></c-travel-s-o-s>
+                </lightning-tab>
+                <lightning-tab label="Support Cases" icon-name="utility:case">
+                    <c-travel-support trip-id={effectiveTripId}></c-travel-support>
+                </lightning-tab>
+                <lightning-tab label="Overview &amp; Alerts" icon-name="utility:info">
+                    <div class="ts-td-overview">
+                        <div class="ts-ov-card">
+                            <h3>Trip Summary</h3>
+                            <p>{trip.Description__c}</p>
+                            <dl class="ts-dl">
+                                <div><dt>Starting Location</dt><dd>{trip.Starting_Location__c}</dd></div>
+                                <div><dt>Weather Preference</dt><dd>{trip.Weather_Preference__c}</dd></div>
+                                <div><dt>Group Trip</dt><dd>{groupTripLabel}</dd></div>
+                                <div><dt>Members</dt><dd>{memberCount}</dd></div>
+                                <div><dt>Bookings</dt><dd>{bookingCount}</dd></div>
+                                <div><dt>Expenses</dt><dd>{expenseCount}</dd></div>
+                            </dl>
+                        </div>
+
+                        <div class="ts-ov-card">
+                            <h3>Recent Travel Alerts ({alertCount})</h3>
+                            <template lwc:if={alerts.length}>
+                                <ul class="ts-alert-list">
+                                    <template for:each={alerts} for:item="al">
+                                        <li key={al.Id} class="ts-alert-item">
+                                            <strong>[{al.Severity__c}] {al.Title__c}</strong>
+                                            <p>{al.Message__c}</p>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </template>
+                            <template lwc:else>
+                                <p class="ts-muted">No alerts recorded for this trip.</p>
+                            </template>
+                        </div>
+                    </div>
+                </lightning-tab>
+            </lightning-tabset>
+        </template>
+    </div>
+</template>

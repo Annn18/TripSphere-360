@@ -1,0 +1,140 @@
+<template>
+    <div class="ts-analytics">
+        <header class="ts-an-header">
+            <div>
+                <h1 class="ts-an-title">Travel Analytics &amp; Manager Insights</h1>
+                <p class="ts-an-subtitle">
+                    Real-time Salesforce aggregations across trips, bookings, cancellations, revenue, and expense categories.
+                </p>
+            </div>
+        </header>
+
+        <template lwc:if={isLoading}>
+            <div class="ts-spinner-wrap">
+                <lightning-spinner alternative-text="Loading analytics" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:if={errorMessage}>
+            <div class="ts-error-banner" role="alert">{errorMessage}</div>
+        </template>
+
+        <template lwc:if={hasData}>
+            <section class="ts-an-kpis">
+                <article class="ts-an-kpi">
+                    <span class="ts-an-kpi__lbl">Total Trips</span>
+                    <strong class="ts-an-kpi__val">{analytics.totalTrips}</strong>
+                </article>
+                <article class="ts-an-kpi">
+                    <span class="ts-an-kpi__lbl">Confirmed Bookings</span>
+                    <strong class="ts-an-kpi__val">{analytics.confirmedBookings} / {analytics.totalBookings}</strong>
+                </article>
+                <article class="ts-an-kpi">
+                    <span class="ts-an-kpi__lbl">Cancellation Rate</span>
+                    <strong class="ts-an-kpi__val">{analytics.cancellationRatePct}%</strong>
+                </article>
+                <article class="ts-an-kpi">
+                    <span class="ts-an-kpi__lbl">Confirmed Revenue</span>
+                    <strong class="ts-an-kpi__val">
+                        <lightning-formatted-number
+                            value={analytics.totalConfirmedRevenue}
+                            format-style="currency"
+                            currency-code="INR"
+                            maximum-fraction-digits="0"
+                        ></lightning-formatted-number>
+                    </strong>
+                </article>
+                <article class="ts-an-kpi">
+                    <span class="ts-an-kpi__lbl">Avg. Trip Budget</span>
+                    <strong class="ts-an-kpi__val">
+                        <lightning-formatted-number
+                            value={analytics.averageTripBudget}
+                            format-style="currency"
+                            currency-code="INR"
+                            maximum-fraction-digits="0"
+                        ></lightning-formatted-number>
+                    </strong>
+                </article>
+                <article class="ts-an-kpi">
+                    <span class="ts-an-kpi__lbl">Total Expenses</span>
+                    <strong class="ts-an-kpi__val">
+                        <lightning-formatted-number
+                            value={analytics.totalExpenses}
+                            format-style="currency"
+                            currency-code="INR"
+                            maximum-fraction-digits="0"
+                        ></lightning-formatted-number>
+                    </strong>
+                </article>
+            </section>
+
+            <section class="ts-an-charts">
+                <div class="ts-an-card">
+                    <h2>Expenses by Category</h2>
+                    <template lwc:if={expenseRows.length}>
+                        <div class="ts-bars">
+                            <template for:each={expenseRows} for:item="row">
+                                <div key={row.label} class="ts-bar-row">
+                                    <div class="ts-bar-meta">
+                                        <span>{row.label} ({row.count})</span>
+                                        <strong>INR {row.formattedAmount} ({row.sharePct}%)</strong>
+                                    </div>
+                                    <div class="ts-bar-track">
+                                        <div class="ts-bar-fill ts-bar-fill--teal" style={row.barStyle}></div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                    <template lwc:else>
+                        <p class="ts-muted">No expense data logged yet.</p>
+                    </template>
+                </div>
+
+                <div class="ts-an-card">
+                    <h2>Trips by Status</h2>
+                    <template lwc:if={statusRows.length}>
+                        <div class="ts-bars">
+                            <template for:each={statusRows} for:item="row">
+                                <div key={row.label} class="ts-bar-row">
+                                    <div class="ts-bar-meta">
+                                        <span>{row.label}</span>
+                                        <strong>{row.count} trips ({row.sharePct}%)</strong>
+                                    </div>
+                                    <div class="ts-bar-track">
+                                        <div class="ts-bar-fill ts-bar-fill--sky" style={row.barStyle}></div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                    <template lwc:else>
+                        <p class="ts-muted">No trips created yet.</p>
+                    </template>
+                </div>
+
+                <div class="ts-an-card">
+                    <h2>Most Popular Destinations</h2>
+                    <template lwc:if={destinationRows.length}>
+                        <div class="ts-bars">
+                            <template for:each={destinationRows} for:item="row">
+                                <div key={row.label} class="ts-bar-row">
+                                    <div class="ts-bar-meta">
+                                        <span>{row.label}</span>
+                                        <strong>{row.count} trips • INR {row.formattedAmount}</strong>
+                                    </div>
+                                    <div class="ts-bar-track">
+                                        <div class="ts-bar-fill ts-bar-fill--navy" style={row.barStyle}></div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                    <template lwc:else>
+                        <p class="ts-muted">Link trips to destinations to see rankings.</p>
+                    </template>
+                </div>
+            </section>
+        </template>
+    </div>
+</template>

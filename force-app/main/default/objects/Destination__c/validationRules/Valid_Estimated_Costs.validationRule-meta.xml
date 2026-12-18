@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valid_Estimated_Costs</fullName>
+    <active>true</active>
+    <description>Estimated daily and total costs cannot be negative.</description>
+    <errorConditionFormula>OR(Estimated_Daily_Cost__c &lt; 0, Estimated_Cost__c &lt; 0)</errorConditionFormula>
+    <errorMessage>Estimated destination costs cannot be negative.</errorMessage>
+</ValidationRule>

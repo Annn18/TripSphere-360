@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>Share_Traveller_Trips_With_Agents</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Allows Travel Agents to assist Travellers by accessing Traveller-owned trips while keeping peers isolated.</description>
+        <label>Share Traveller Trips With Agents</label>
+        <sharedTo>
+            <role>TripSphere_Travel_Agent</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>TripSphere_Traveller</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

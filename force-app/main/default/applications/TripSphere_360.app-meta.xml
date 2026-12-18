@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>View</actionName>
+        <comment>Use TripSphere 360 Workspace Record Page for Trip__c</comment>
+        <content>Trip_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+        <pageOrSobjectType>Trip__c</pageOrSobjectType>
+    </actionOverrides>
+    <brand>
+        <headerColor>#0F2942</headerColor>
+        <shouldOverrideOrgTheme>true</shouldOverrideOrgTheme>
+    </brand>
+    <description>TripSphere 360 — Plan Smarter. Travel Better. Experience More. End-to-end Salesforce Travel Planning &amp; Management Ecosystem.</description>
+    <formFactors>Small</formFactors>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <label>TripSphere 360</label>
+    <navType>Standard</navType>
+    <tabs>TripSphere_Home</tabs>
+    <tabs>Destination_Explorer</tabs>
+    <tabs>Smart_Matchmaker</tabs>
+    <tabs>My_Trips</tabs>
+    <tabs>Bookings_Hub</tabs>
+    <tabs>Travel_Analytics</tabs>
+    <tabs>Travel_Support_Hub</tabs>
+    <tabs>Destination__c</tabs>
+    <tabs>Travel_Package__c</tabs>
+    <tabs>Trip__c</tabs>
+    <tabs>Itinerary__c</tabs>
+    <tabs>Booking__c</tabs>
+    <tabs>Expense__c</tabs>
+    <tabs>Trip_Payment__c</tabs>
+    <tabs>Emergency_Contact__c</tabs>
+    <tabs>Travel_Alert__c</tabs>
+    <tabs>standard-Contact</tabs>
+    <tabs>standard-Case</tabs>
+    <tabs>standard-report</tabs>
+    <tabs>standard-Dashboard</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

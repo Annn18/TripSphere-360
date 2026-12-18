@@ -1,0 +1,128 @@
+<template>
+    <div class="ts-triplist">
+        <header class="ts-tl-header">
+            <div>
+                <h1 class="ts-tl-title">My Trips</h1>
+                <p class="ts-tl-subtitle">Manage upcoming journeys, itineraries, budgets, and completed travels.</p>
+            </div>
+            <lightning-button
+                label="New Trip"
+                icon-name="utility:add"
+                variant="brand"
+                onclick={handleNewTrip}
+            ></lightning-button>
+        </header>
+
+        <section class="ts-tl-filters">
+            <lightning-input
+                type="search"
+                label="Search Trips"
+                placeholder="Trip title or destination..."
+                value={searchTerm}
+                onchange={handleSearchChange}
+            ></lightning-input>
+
+            <lightning-combobox
+                label="Timeframe"
+                value={timeframeFilter}
+                options={timeframeOptions}
+                onchange={handleTimeframeChange}
+            ></lightning-combobox>
+
+            <lightning-combobox
+                label="Status"
+                value={statusFilter}
+                options={statusOptions}
+                onchange={handleStatusChange}
+            ></lightning-combobox>
+        </section>
+
+        <template lwc:if={isLoading}>
+            <div class="ts-spinner-wrap">
+                <lightning-spinner alternative-text="Loading trips" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:if={errorMessage}>
+            <div class="ts-error-banner" role="alert">{errorMessage}</div>
+        </template>
+
+        <template lwc:if={hasTrips}>
+            <div class="ts-trip-grid">
+                <template for:each={trips} for:item="t">
+                    <article key={t.Id} class="ts-trip-card">
+                        <div class="ts-trip-card__top">
+                            <div>
+                                <h2 class="ts-trip-card__title">{t.Name}</h2>
+                                <p class="ts-trip-card__dest">{t.destinationLabel}</p>
+                            </div>
+                            <span class={t.statusClass}>{t.Status__c}</span>
+                        </div>
+
+                        <div class="ts-trip-card__dates">
+                            <lightning-icon icon-name="utility:date_input" size="xx-small"></lightning-icon>
+                            <span>{t.Start_Date__c} to {t.End_Date__c} ({t.Duration_Days__c} days)</span>
+                        </div>
+
+                        <div class="ts-trip-card__budget">
+                            <div class="ts-budget-row">
+                                <span>Budget: <strong>INR {t.formattedBudget}</strong></span>
+                                <span>Spent: <strong>INR {t.formattedExpense}</strong></span>
+                            </div>
+                            <div class="ts-progress-track">
+                                <div class="ts-progress-fill" style={t.progressStyle}></div>
+                            </div>
+                        </div>
+
+                        <div class="ts-trip-card__actions">
+                            <lightning-button
+                                label="Open Workspace"
+                                variant="brand"
+                                data-id={t.Id}
+                                onclick={handleOpenTrip}
+                            ></lightning-button>
+                            <lightning-button
+                                label="Edit"
+                                variant="neutral"
+                                data-id={t.Id}
+                                onclick={handleEditTrip}
+                            ></lightning-button>
+                            <template lwc:if={t.canCancel}>
+                                <lightning-button
+                                    label="Cancel"
+                                    variant="destructive-text"
+                                    data-id={t.Id}
+                                    data-name={t.Name}
+                                    onclick={handleCancelTrip}
+                                ></lightning-button>
+                            </template>
+                        </div>
+                    </article>
+                </template>
+            </div>
+        </template>
+
+        <template lwc:elseif={showEmptyState}>
+            <div class="ts-empty">
+                <lightning-icon icon-name="utility:travel_and_places" size="large"></lightning-icon>
+                <h2>No trips found</h2>
+                <p>Click "New Trip" to start planning your next adventure.</p>
+            </div>
+        </template>
+
+        <template lwc:if={isCreatorOpen}>
+            <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open slds-modal_medium">
+                <div class="slds-modal__container">
+                    <div class="slds-modal__content slds-p-around_small">
+                        <c-trip-creator
+                            trip-record={editingTrip}
+                            oncancel={handleCloseCreator}
+                            onsaved={handleTripSaved}
+                        ></c-trip-creator>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

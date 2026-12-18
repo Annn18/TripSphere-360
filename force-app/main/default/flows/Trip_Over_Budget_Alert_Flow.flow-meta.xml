@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <decisions>
+        <name>Check_Over_Budget</name>
+        <label>Check If Actual Expense Exceeds Budget</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Within Budget</defaultConnectorLabel>
+        <rules>
+            <name>Over_Budget_Rule</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>IsOverBudgetFormula</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Budget_Alert</targetReference>
+            </connector>
+            <label>Over Budget</label>
+        </rules>
+    </decisions>
+    <description>Creates a high-severity Travel Alert and flags the Trip when Actual Expense exceeds planned Budget.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>AlertMessageFormula</name>
+        <dataType>String</dataType>
+        <expression>&apos;Expenses for &apos; &amp; {!$Record.Name} &amp; &apos; have reached INR &apos; &amp; TEXT({!$Record.Actual_Expense__c}) &amp; &apos;, exceeding your planned budget of INR &apos; &amp; TEXT({!$Record.Budget__c}) &amp; &apos;.&apos;</expression>
+    </formulas>
+    <formulas>
+        <name>IsOverBudgetFormula</name>
+        <dataType>Boolean</dataType>
+        <expression>AND({!$Record.Budget__c} &gt; 0, BLANKVALUE({!$Record.Actual_Expense__c}, 0) &gt; {!$Record.Budget__c})</expression>
+    </formulas>
+    <interviewLabel>Trip Over Budget Alert Flow {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Trip Over Budget Alert</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Budget_Alert</name>
+        <label>Create Budget Alert</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>Mark_Alert_Sent</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Alert_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Alert_Type__c</field>
+            <value>
+                <stringValue>Budget</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Destination__c</field>
+            <value>
+                <elementReference>$Record.Destination__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Message__c</field>
+            <value>
+                <elementReference>AlertMessageFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Severity__c</field>
+            <value>
+                <stringValue>High</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Title__c</field>
+            <value>
+                <stringValue>Trip Budget Exceeded</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Trip__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Travel_Alert__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordUpdates>
+        <name>Mark_Alert_Sent</name>
+        <label>Mark Over Budget Alert Sent</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <inputAssignments>
+            <field>Over_Budget_Alert_Sent__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_Over_Budget</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Budget__c</field>
+            <operator>GreaterThan</operator>
+            <value>
+                <numberValue>0.0</numberValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Over_Budget_Alert_Sent__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Trip__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ideal_Weather__c</fullName>
+    <label>Ideal Weather</label>
+    <required>false</required>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Cool &amp; Crisp</fullName>
+                <default>false</default>
+                <label>Cool &amp; Crisp</label>
+            </value>
+            <value>
+                <fullName>Warm &amp; Sunny</fullName>
+                <default>true</default>
+                <label>Warm &amp; Sunny</label>
+            </value>
+            <value>
+                <fullName>Tropical</fullName>
+                <default>false</default>
+                <label>Tropical</label>
+            </value>
+            <value>
+                <fullName>Snowy</fullName>
+                <default>false</default>
+                <label>Snowy</label>
+            </value>
+            <value>
+                <fullName>Mild</fullName>
+                <default>false</default>
+                <label>Mild</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <type>Picklist</type>
+</CustomField>

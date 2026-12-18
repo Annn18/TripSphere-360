@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Non_Negative_Activity_Cost</fullName>
+    <active>true</active>
+    <description>Activity estimated cost cannot be negative.</description>
+    <errorConditionFormula>Estimated_Cost__c &lt; 0</errorConditionFormula>
+    <errorMessage>Estimated Cost cannot be negative.</errorMessage>
+</ValidationRule>

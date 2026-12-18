@@ -1,0 +1,129 @@
+<template>
+    <lightning-card title="Sales Follow-Ups &amp; Score" icon-name="standard:task">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <template lwc:if={isLoading}>
+                <div class="slds-is-relative slds-p-vertical_large">
+                    <lightning-spinner alternative-text="Loading follow-ups" size="small"></lightning-spinner>
+                </div>
+            </template>
+
+            <template lwc:if={lead}>
+                <div class="score-banner slds-m-bottom_medium">
+                    <div class="score-banner__header">
+                        <div>
+                            <div class="slds-text-title_caps slds-text-color_weak">Lead Score</div>
+                            <div class="score-value">{lead.leadScore}<span class="score-max">/100</span></div>
+                        </div>
+                        <span class={tierBadgeClass}>{lead.priorityTier} Priority</span>
+                    </div>
+                    <div class="score-bar-track slds-m-top_x-small">
+                        <div class="score-bar-fill" style={scoreBarStyle}></div>
+                    </div>
+                    <div class="slds-text-body_small slds-text-color_weak slds-m-top_x-small">
+                        <template lwc:if={lead.company}>{lead.company}</template>
+                        <template lwc:if={lead.nextFollowUpDate}> • Next Follow-Up: {lead.nextFollowUpDate}</template>
+                    </div>
+                </div>
+
+                <div class="slds-box slds-box_x-small slds-theme_shade slds-m-bottom_medium">
+                    <div class="slds-text-heading_small slds-m-bottom_small">Log Follow-Up</div>
+                    <div class="slds-grid slds-wrap slds-gutters_x-small">
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-combobox
+                                name="followUpType"
+                                label="Type"
+                                value={followUpType}
+                                options={typeOptions}
+                                onchange={handleFieldChange}
+                            ></lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-combobox
+                                name="outcome"
+                                label="Outcome"
+                                value={outcome}
+                                options={outcomeOptions}
+                                onchange={handleFieldChange}
+                            ></lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-m-top_x-small">
+                            <lightning-input
+                                type="date"
+                                name="followUpDate"
+                                label="Follow-Up Date"
+                                value={followUpDate}
+                                onchange={handleFieldChange}
+                            ></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-m-top_medium slds-p-top_x-small">
+                            <lightning-input
+                                type="checkbox"
+                                name="completed"
+                                label="Mark Completed"
+                                checked={completed}
+                                onchange={handleCheckboxChange}
+                            ></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-m-top_x-small">
+                            <lightning-textarea
+                                name="notes"
+                                label="Notes"
+                                value={notes}
+                                placeholder="Capture call summary, next steps, or blockers..."
+                                onchange={handleFieldChange}
+                            ></lightning-textarea>
+                        </div>
+                    </div>
+                    <div class="slds-m-top_small slds-text-align_right">
+                        <lightning-button
+                            variant="brand"
+                            label="Save Follow-Up"
+                            onclick={handleSaveFollowUp}
+                            disabled={isSaving}
+                        ></lightning-button>
+                    </div>
+                </div>
+
+                <div class="slds-text-heading_small slds-m-bottom_x-small">
+                    Activity History ({followUps.length})
+                </div>
+
+                <template lwc:if={hasFollowUps}>
+                    <ul class="followup-list">
+                        <template for:each={followUps} for:item="fu">
+                            <li key={fu.id} class="followup-item">
+                                <div class="followup-item__top">
+                                    <div>
+                                        <strong>{fu.followUpType}</strong>
+                                        <span class="slds-m-left_x-small outcome-pill">{fu.outcome}</span>
+                                    </div>
+                                    <lightning-button-icon
+                                        icon-name={fu.toggleIcon}
+                                        alternative-text={fu.toggleLabel}
+                                        title={fu.toggleLabel}
+                                        data-id={fu.id}
+                                        data-completed={fu.completed}
+                                        onclick={handleToggleComplete}
+                                        size="small"
+                                        variant={fu.toggleVariant}
+                                    ></lightning-button-icon>
+                                </div>
+                                <div class="slds-text-body_small slds-text-color_weak slds-m-top_xx-small">
+                                    {fu.name} • {fu.followUpDate} • {fu.statusLabel}
+                                </div>
+                                <template lwc:if={fu.notes}>
+                                    <p class="slds-text-body_small slds-m-top_xx-small">{fu.notes}</p>
+                                </template>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+                <template lwc:else>
+                    <p class="slds-text-body_small slds-text-color_weak slds-p-vertical_small">
+                        No follow-up activities logged yet.
+                    </p>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

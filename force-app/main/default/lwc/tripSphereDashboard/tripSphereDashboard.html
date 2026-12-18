@@ -1,0 +1,225 @@
+<template>
+    <div class="ts-home">
+        <header class="ts-hero">
+            <div class="ts-hero__left">
+                <span class="ts-badge">TripSphere 360</span>
+                <h1 class="ts-hero__title">Welcome back, {welcomeName}</h1>
+                <p class="ts-hero__tagline">Plan Smarter. Travel Better. Experience More.</p>
+            </div>
+            <div class="ts-hero__actions">
+                <lightning-button
+                    label="New Trip"
+                    icon-name="utility:add"
+                    variant="brand"
+                    onclick={handleOpenCreator}
+                ></lightning-button>
+                <lightning-button
+                    label="Explore Destinations"
+                    icon-name="utility:world"
+                    variant="neutral"
+                    onclick={handleNavigateExplorer}
+                ></lightning-button>
+                <lightning-button
+                    label="Smart Matchmaker"
+                    icon-name="utility:sparkles"
+                    variant="neutral"
+                    onclick={handleNavigateMatchmaker}
+                ></lightning-button>
+            </div>
+        </header>
+
+        <template lwc:if={isLoading}>
+            <div class="ts-spinner-wrap">
+                <lightning-spinner alternative-text="Loading dashboard" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:if={errorMessage}>
+            <div class="ts-error-banner" role="alert">{errorMessage}</div>
+        </template>
+
+        <template lwc:if={hasData}>
+            <section class="ts-kpi-grid" aria-label="Travel summary metrics">
+                <article class="ts-kpi-card">
+                    <span class="ts-kpi-lbl">Total Trips</span>
+                    <strong class="ts-kpi-val">{summary.totalTrips}</strong>
+                    <span class="ts-kpi-sub">{summary.upcomingTrips.length} upcoming/active</span>
+                </article>
+                <article class="ts-kpi-card">
+                    <span class="ts-kpi-lbl">Upcoming Bookings</span>
+                    <strong class="ts-kpi-val">{summary.upcomingBookings.length}</strong>
+                    <span class="ts-kpi-sub">Pending &amp; Confirmed</span>
+                </article>
+                <article class="ts-kpi-card">
+                    <span class="ts-kpi-lbl">Total Travel Expenses</span>
+                    <strong class="ts-kpi-val">
+                        <lightning-formatted-number
+                            value={summary.totalExpenses}
+                            format-style="currency"
+                            currency-code="INR"
+                            maximum-fraction-digits="0"
+                        ></lightning-formatted-number>
+                    </strong>
+                    <span class="ts-kpi-sub">
+                        of
+                        <lightning-formatted-number
+                            value={summary.totalPlannedBudget}
+                            format-style="currency"
+                            currency-code="INR"
+                            maximum-fraction-digits="0"
+                        ></lightning-formatted-number>
+                        planned
+                    </span>
+                </article>
+                <article class="ts-kpi-card">
+                    <span class="ts-kpi-lbl">Budget Utilization</span>
+                    <strong class="ts-kpi-val">{summary.budgetUtilizationPct}%</strong>
+                    <div class="ts-util-track">
+                        <div class="ts-util-fill" style={utilizationBarStyle}></div>
+                    </div>
+                </article>
+            </section>
+
+            <section class="ts-main-grid">
+                <div class="ts-panel">
+                    <div class="ts-panel__head">
+                        <h2>Upcoming Trips</h2>
+                        <lightning-button label="View All" variant="base" onclick={handleNavigateTrips}></lightning-button>
+                    </div>
+                    <template lwc:if={summary.upcomingTrips.length}>
+                        <ul class="ts-list">
+                            <template for:each={summary.upcomingTrips} for:item="trip">
+                                <li key={trip.Id} class="ts-list-item">
+                                    <div>
+                                        <button type="button" class="ts-link-btn" data-id={trip.Id} onclick={handleOpenTrip}>
+                                            {trip.Name}
+                                        </button>
+                                        <p class="ts-item-sub">{trip.Start_Date__c} to {trip.End_Date__c}</p>
+                                    </div>
+                                    <span class="ts-pill">{trip.Status__c}</span>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+                    <template lwc:else>
+                        <p class="ts-empty-txt">No upcoming trips yet. Click "New Trip" to start planning.</p>
+                    </template>
+                </div>
+
+                <div class="ts-panel">
+                    <div class="ts-panel__head">
+                        <h2>Upcoming Bookings</h2>
+                        <lightning-button label="Bookings Hub" variant="base" onclick={handleNavigateBookings}></lightning-button>
+                    </div>
+                    <template lwc:if={summary.upcomingBookings.length}>
+                        <ul class="ts-list">
+                            <template for:each={summary.upcomingBookings} for:item="bk">
+                                <li key={bk.Id} class="ts-list-item">
+                                    <div>
+                                        <strong>{bk.Booking_Type__c}: {bk.Provider_Name__c}</strong>
+                                        <p class="ts-item-sub">{bk.Name} • {bk.Status__c}</p>
+                                    </div>
+                                    <span class="ts-amt">
+                                        <lightning-formatted-number
+                                            value={bk.Amount__c}
+                                            format-style="currency"
+                                            currency-code="INR"
+                                            maximum-fraction-digits="0"
+                                        ></lightning-formatted-number>
+                                    </span>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+                    <template lwc:else>
+                        <p class="ts-empty-txt">No active bookings logged.</p>
+                    </template>
+                </div>
+
+                <div class="ts-panel">
+                    <div class="ts-panel__head">
+                        <h2>Recent Planned Activities</h2>
+                    </div>
+                    <template lwc:if={summary.recentActivities.length}>
+                        <ul class="ts-list">
+                            <template for:each={summary.recentActivities} for:item="act">
+                                <li key={act.Id} class="ts-list-item">
+                                    <div>
+                                        <strong>{act.Name}</strong>
+                                        <p class="ts-item-sub">{act.Category__c} • {act.Activity_Date__c}</p>
+                                    </div>
+                                    <span class="ts-pill">{act.Status__c}</span>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+                    <template lwc:else>
+                        <p class="ts-empty-txt">Add activities in any Trip’s Itinerary Builder.</p>
+                    </template>
+                </div>
+
+                <div class="ts-panel">
+                    <div class="ts-panel__head">
+                        <h2>Travel Alerts</h2>
+                        <span class="ts-live-dot">Live</span>
+                    </div>
+                    <template lwc:if={summary.travelAlerts.length}>
+                        <ul class="ts-list">
+                            <template for:each={summary.travelAlerts} for:item="al">
+                                <li key={al.Id} class="ts-alert-row">
+                                    <div>
+                                        <strong>[{al.Severity__c}] {al.Title__c}</strong>
+                                        <p class="ts-item-sub">{al.Message__c}</p>
+                                    </div>
+                                    <template lwc:if={al.unread}>
+                                        <lightning-button
+                                            label="Mark Read"
+                                            variant="base"
+                                            data-id={al.Id}
+                                            onclick={handleMarkRead}
+                                        ></lightning-button>
+                                    </template>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+                    <template lwc:else>
+                        <p class="ts-empty-txt">All clear! No active travel alerts.</p>
+                    </template>
+                </div>
+            </section>
+
+            <section class="ts-popular-section">
+                <div class="ts-panel__head">
+                    <h2>Popular Destinations</h2>
+                    <lightning-button label="Browse All" variant="base" onclick={handleNavigateExplorer}></lightning-button>
+                </div>
+                <div class="ts-dest-grid">
+                    <template for:each={summary.popularDestinations} for:item="dest">
+                        <c-destination-card
+                            key={dest.Id}
+                            destination={dest}
+                            onviewdetails={handleNavigateExplorer}
+                            onplantrip={handlePlanFromCard}
+                        ></c-destination-card>
+                    </template>
+                </div>
+            </section>
+        </template>
+
+        <template lwc:if={isCreatorOpen}>
+            <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open slds-modal_medium">
+                <div class="slds-modal__container">
+                    <div class="slds-modal__content slds-p-around_small">
+                        <c-trip-creator
+                            trip-record={prefillTrip}
+                            oncancel={handleCloseCreator}
+                            onsaved={handleTripSaved}
+                        ></c-trip-creator>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

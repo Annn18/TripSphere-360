@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Non_Negative_Share_Amount</fullName>
+    <active>true</active>
+    <description>Expense share cannot be negative.</description>
+    <errorConditionFormula>Share_Amount__c &lt; 0</errorConditionFormula>
+    <errorMessage>Share Amount cannot be negative.</errorMessage>
+</ValidationRule>

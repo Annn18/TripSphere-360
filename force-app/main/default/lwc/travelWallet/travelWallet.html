@@ -1,0 +1,77 @@
+<template>
+    <div class="ts-wallet">
+        <header class="ts-wl-header">
+            <div>
+                <h2 class="ts-wl-title">Digital Travel Wallet</h2>
+                <p class="ts-wl-subtitle">
+                    Securely store tickets, booking confirmations, hotel vouchers, receipts, and IDs using Salesforce Files.
+                </p>
+            </div>
+        </header>
+
+        <section class="ts-upload-card">
+            <lightning-combobox
+                label="Document Category"
+                value={selectedCategory}
+                options={categoryOptions}
+                onchange={handleCategoryChange}
+            ></lightning-combobox>
+
+            <lightning-file-upload
+                label="Upload Travel Document"
+                name="walletUploader"
+                accept={acceptedFormats}
+                record-id={effectiveTripId}
+                onuploadfinished={handleUploadFinished}
+                multiple
+            ></lightning-file-upload>
+        </section>
+
+        <template lwc:if={isLoading}>
+            <div class="ts-spinner-wrap">
+                <lightning-spinner alternative-text="Loading travel documents" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:if={errorMessage}>
+            <div class="ts-error-banner" role="alert">{errorMessage}</div>
+        </template>
+
+        <template lwc:if={hasDocs}>
+            <div class="ts-doc-grid">
+                <template for:each={documents} for:item="doc">
+                    <article key={doc.contentDocumentId} class="ts-doc-card">
+                        <div class="ts-doc-top">
+                            <lightning-icon icon-name="doctype:attachment" size="small"></lightning-icon>
+                            <div class="ts-doc-info">
+                                <strong>{doc.title}</strong>
+                                <p class="ts-sub">{doc.category} • {doc.extLabel} • {doc.sizeLabel}</p>
+                            </div>
+                        </div>
+                        <div class="ts-doc-actions">
+                            <lightning-button
+                                label="Preview"
+                                variant="neutral"
+                                data-id={doc.contentDocumentId}
+                                onclick={handlePreview}
+                            ></lightning-button>
+                            <lightning-button-icon
+                                icon-name="utility:delete"
+                                alternative-text="Delete document"
+                                data-id={doc.contentDocumentId}
+                                data-title={doc.title}
+                                onclick={handleDelete}
+                            ></lightning-button-icon>
+                        </div>
+                    </article>
+                </template>
+            </div>
+        </template>
+
+        <template lwc:elseif={showEmpty}>
+            <div class="ts-empty">
+                <p>No travel documents uploaded for this trip yet.</p>
+            </div>
+        </template>
+    </div>
+</template>

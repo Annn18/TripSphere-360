@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Minimum_One_Traveller</fullName>
+    <active>true</active>
+    <description>Ensures at least one traveller is specified when populated.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Number_of_Travellers__c)), Number_of_Travellers__c &lt; 1)</errorConditionFormula>
+    <errorMessage>Number of Travellers must be at least 1.</errorMessage>
+</ValidationRule>

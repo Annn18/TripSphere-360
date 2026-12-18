@@ -1,0 +1,136 @@
+<template>
+    <div class="ts-expenses">
+        <header class="ts-ex-header">
+            <div>
+                <h2 class="ts-ex-title">Smart Expense Tracker &amp; Splitter</h2>
+                <p class="ts-ex-subtitle">
+                    Total Expenses: <strong>INR {formattedTotalExpenses}</strong> of <strong>INR {formattedBudget}</strong> budget
+                </p>
+            </div>
+            <lightning-button
+                label="Add Expense"
+                icon-name="utility:add"
+                variant="brand"
+                onclick={handleOpenModal}
+            ></lightning-button>
+        </header>
+
+        <template lwc:if={isLoading}>
+            <div class="ts-spinner-wrap">
+                <lightning-spinner alternative-text="Loading expenses" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:if={errorMessage}>
+            <div class="ts-error-banner" role="alert">{errorMessage}</div>
+        </template>
+
+        <template lwc:if={hasData}>
+            <c-expense-splitter
+                trip-id={effectiveTripId}
+                balances={summary.balances}
+                settlements={summary.settlements}
+                onsettled={handleRefresh}
+            ></c-expense-splitter>
+
+            <section class="ts-ex-list-card">
+                <h3>Expense Ledger ({summary.expenses.length})</h3>
+                <template lwc:if={summary.expenses.length}>
+                    <div class="ts-ex-list">
+                        <template for:each={expenses} for:item="exp">
+                            <article key={exp.Id} class="ts-ex-row">
+                                <div>
+                                    <div class="ts-ex-badges">
+                                        <span class="ts-cat-pill">{exp.Category__c}</span>
+                                        <span class="ts-split-pill">{exp.Split_Type__c} Split</span>
+                                    </div>
+                                    <strong>{exp.Name}</strong>
+                                    <p class="ts-sub">
+                                        {exp.Expense_Date__c} • Paid by {exp.paidByName}
+                                    </p>
+                                </div>
+                                <div class="ts-ex-right">
+                                    <strong class="ts-ex-amt">INR {exp.formattedAmount}</strong>
+                                    <lightning-button-icon
+                                        icon-name="utility:delete"
+                                        alternative-text="Delete expense"
+                                        data-id={exp.Id}
+                                        data-name={exp.Name}
+                                        onclick={handleDeleteExpense}
+                                    ></lightning-button-icon>
+                                </div>
+                            </article>
+                        </template>
+                    </div>
+                </template>
+                <template lwc:else>
+                    <p class="ts-muted">No expenses logged yet. Click "Add Expense" to record and split costs.</p>
+                </template>
+            </section>
+        </template>
+
+        <template lwc:if={isModalOpen}>
+            <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open slds-modal_medium">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <lightning-button-icon
+                            icon-name="utility:close"
+                            alternative-text="Close"
+                            class="slds-modal__close"
+                            onclick={handleCloseModal}
+                        ></lightning-button-icon>
+                        <h2 class="slds-modal__title">Log &amp; Split Expense</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <div class="ts-form-grid">
+                            <lightning-input label="Expense Title" value={form.title} data-field="title" onchange={handleFieldChange} required></lightning-input>
+                            <lightning-combobox label="Category" value={form.category} options={categoryOptions} data-field="category" onchange={handleFieldChange}></lightning-combobox>
+                            <lightning-input type="number" label="Amount (INR)" value={form.amount} min="1" data-field="amount" onchange={handleNumberChange} required></lightning-input>
+                            <lightning-input type="date" label="Expense Date" value={form.expenseDate} data-field="expenseDate" onchange={handleFieldChange} required></lightning-input>
+                            <lightning-combobox label="Paid By Member" value={form.paidByMemberId} options={memberOptions} data-field="paidByMemberId" onchange={handleFieldChange}></lightning-combobox>
+                            <lightning-combobox label="Split Type" value={form.splitType} options={splitOptions} data-field="splitType" onchange={handleSplitTypeChange}></lightning-combobox>
+                        </div>
+
+                        <template lwc:if={isEqualSplit}>
+                            <div class="slds-m-top_medium">
+                                <lightning-checkbox-group
+                                    label="Participating Members"
+                                    options={memberOptions}
+                                    value={form.participantMemberIds}
+                                    onchange={handleParticipantsChange}
+                                ></lightning-checkbox-group>
+                            </div>
+                        </template>
+
+                        <template lwc:if={isCustomSplit}>
+                            <div class="ts-custom-shares">
+                                <h4>Custom Share Amounts (Must sum to INR {form.amount})</h4>
+                                <template for:each={customShareRows} for:item="row">
+                                    <div key={row.memberId} class="ts-cs-row">
+                                        <span>{row.memberName}</span>
+                                        <lightning-input
+                                            type="number"
+                                            label="Share"
+                                            variant="label-hidden"
+                                            value={row.shareAmount}
+                                            min="0"
+                                            data-member-id={row.memberId}
+                                            onchange={handleCustomShareChange}
+                                        ></lightning-input>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+
+                        <lightning-textarea class="slds-m-top_small" label="Notes" value={form.notes} data-field="notes" onchange={handleFieldChange}></lightning-textarea>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button label="Cancel" onclick={handleCloseModal}></lightning-button>
+                        <lightning-button label="Save Expense" variant="brand" onclick={handleSaveExpense} disabled={isBusy}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

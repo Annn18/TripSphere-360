@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Paid_By_User__c</fullName>
+    <label>Paid By User</label>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <referenceTo>User</referenceTo>
+    <relationshipLabel>Trip Expenses Paid</relationshipLabel>
+    <relationshipName>Trip_Expenses_Paid</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

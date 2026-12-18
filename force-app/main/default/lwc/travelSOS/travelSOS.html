@@ -1,0 +1,145 @@
+<template>
+    <div class="ts-sos">
+        <div class="ts-sos-disclaimer" role="alert">
+            <lightning-icon icon-name="utility:warning" size="small" variant="inverse"></lightning-icon>
+            <span>
+                <strong>Emergency Notice:</strong> TripSphere 360 SOS assists with travel support &amp; personal contacts,
+                and is <strong>NOT a replacement for local emergency services</strong> (dial 112 / 911 / local authorities immediately in life-threatening situations).
+            </span>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <div class="ts-spinner-wrap">
+                <lightning-spinner alternative-text="Loading SOS workspace" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:if={errorMessage}>
+            <div class="ts-error-banner" role="alert">{errorMessage}</div>
+        </template>
+
+        <template lwc:if={hasData}>
+            <div class="ts-sos-grid">
+                <section class="ts-card ts-card--helpline">
+                    <h2>Destination Emergency Information</h2>
+                    <p class="ts-dest-name">{workspace.destinationName}</p>
+                    <p class="ts-helpline-num">
+                        Helpline: <strong>{helplineLabel}</strong>
+                    </p>
+                    <p class="ts-notes">{notesLabel}</p>
+                    <div class="slds-m-top_medium">
+                        <lightning-button
+                            label="Raise Urgent SOS Case"
+                            variant="destructive"
+                            icon-name="utility:priority"
+                            onclick={handleOpenSosModal}
+                        ></lightning-button>
+                    </div>
+                </section>
+
+                <section class="ts-card">
+                    <div class="ts-card-head">
+                        <h2>Emergency Contacts ({workspace.contacts.length})</h2>
+                        <lightning-button
+                            label="Add Contact"
+                            icon-name="utility:add"
+                            onclick={handleOpenContactModal}
+                        ></lightning-button>
+                    </div>
+                    <template lwc:if={workspace.contacts.length}>
+                        <ul class="ts-list">
+                            <template for:each={workspace.contacts} for:item="c">
+                                <li key={c.Id} class="ts-contact-row">
+                                    <div>
+                                        <strong>{c.Name}</strong>
+                                        <template lwc:if={c.Is_Primary__c}>
+                                            <span class="ts-primary-pill">Primary</span>
+                                        </template>
+                                        <p class="ts-sub">{c.Relationship__c} • {c.Phone__c}</p>
+                                        <template lwc:if={c.Insurance_Policy_Number__c}>
+                                            <p class="ts-sub">Policy: {c.Insurance_Policy_Number__c}</p>
+                                        </template>
+                                    </div>
+                                    <lightning-button-icon
+                                        icon-name="utility:delete"
+                                        alternative-text="Delete contact"
+                                        data-id={c.Id}
+                                        data-name={c.Name}
+                                        onclick={handleDeleteContact}
+                                    ></lightning-button-icon>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+                    <template lwc:else>
+                        <p class="ts-muted">No emergency contacts saved for this trip yet.</p>
+                    </template>
+                </section>
+            </div>
+
+            <template lwc:if={workspace.sosCases.length}>
+                <section class="ts-card slds-m-top_medium">
+                    <h2>Active SOS Support Cases</h2>
+                    <ul class="ts-list">
+                        <template for:each={workspace.sosCases} for:item="sc">
+                            <li key={sc.Id} class="ts-contact-row">
+                                <div>
+                                    <strong>#{sc.CaseNumber} — {sc.Subject}</strong>
+                                    <p class="ts-sub">Status: {sc.Status} • Priority: {sc.Priority}</p>
+                                </div>
+                                <span class="ts-sos-pill">SOS Urgent</span>
+                            </li>
+                        </template>
+                    </ul>
+                </section>
+            </template>
+        </template>
+
+        <!-- SOS Modal -->
+        <template lwc:if={isSosModalOpen}>
+            <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open slds-modal_small">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <lightning-button-icon icon-name="utility:close" alternative-text="Close" class="slds-modal__close" onclick={handleCloseSosModal}></lightning-button-icon>
+                        <h2 class="slds-modal__title">Raise Urgent SOS Support Request</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-combobox label="Emergency Category" value={sosCategory} options={sosCategoryOptions} onchange={handleSosCatChange}></lightning-combobox>
+                        <lightning-textarea class="slds-m-top_small" label="Describe the situation &amp; current location" value={sosDetails} onchange={handleSosDetailsChange} required></lightning-textarea>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button label="Cancel" onclick={handleCloseSosModal}></lightning-button>
+                        <lightning-button label="Submit Urgent SOS" variant="destructive" onclick={handleSubmitSos} disabled={isBusy}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+        <!-- Add Contact Modal -->
+        <template lwc:if={isContactModalOpen}>
+            <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open slds-modal_small">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <lightning-button-icon icon-name="utility:close" alternative-text="Close" class="slds-modal__close" onclick={handleCloseContactModal}></lightning-button-icon>
+                        <h2 class="slds-modal__title">Save Emergency Contact</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-input label="Contact Name" value={contactForm.Name} data-field="Name" onchange={handleContactFieldChange} required></lightning-input>
+                        <lightning-combobox class="slds-m-top_small" label="Relationship" value={contactForm.Relationship__c} options={relationshipOptions} data-field="Relationship__c" onchange={handleContactFieldChange}></lightning-combobox>
+                        <lightning-input class="slds-m-top_small" type="tel" label="Phone" value={contactForm.Phone__c} data-field="Phone__c" onchange={handleContactFieldChange} required></lightning-input>
+                        <lightning-input class="slds-m-top_small" type="email" label="Email" value={contactForm.Email__c} data-field="Email__c" onchange={handleContactFieldChange}></lightning-input>
+                        <lightning-input class="slds-m-top_small" label="Travel Insurance Policy #" value={contactForm.Insurance_Policy_Number__c} data-field="Insurance_Policy_Number__c" onchange={handleContactFieldChange}></lightning-input>
+                        <lightning-textarea class="slds-m-top_small" label="Medical / Allergy Notes" value={contactForm.Medical_Notes__c} data-field="Medical_Notes__c" onchange={handleContactFieldChange}></lightning-textarea>
+                        <lightning-input class="slds-m-top_small" type="checkbox" label="Primary Emergency Contact" checked={contactForm.Is_Primary__c} onchange={handlePrimaryToggle}></lightning-input>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button label="Cancel" onclick={handleCloseContactModal}></lightning-button>
+                        <lightning-button label="Save Contact" variant="brand" onclick={handleSaveContact} disabled={isBusy}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

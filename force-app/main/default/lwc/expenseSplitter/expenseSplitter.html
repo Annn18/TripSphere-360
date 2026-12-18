@@ -1,0 +1,60 @@
+<template>
+    <div class="ts-splitter">
+        <div class="ts-sp-grid">
+            <section class="ts-sp-card">
+                <h3>Member Contributions &amp; Balances</h3>
+                <template lwc:if={hasBalances}>
+                    <ul class="ts-list">
+                        <template for:each={decoratedBalances} for:item="bal">
+                            <li key={bal.memberId} class="ts-bal-row">
+                                <div>
+                                    <strong>{bal.memberName}</strong>
+                                    <p class="ts-sub">
+                                        Paid: INR {bal.formattedPaid} • Share: INR {bal.formattedShare}
+                                    </p>
+                                </div>
+                                <span class={bal.badgeClass}>{bal.balanceLabel}</span>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+                <template lwc:else>
+                    <p class="ts-muted">Add trip members and expenses to view individual balances.</p>
+                </template>
+            </section>
+
+            <section class="ts-sp-card">
+                <h3>Settlement Summary (Who Owes Whom)</h3>
+                <p class="ts-note">
+                    Recording a settlement updates the TripSphere 360 ledger (no live bank or card transfer is performed).
+                </p>
+                <template lwc:if={hasSettlements}>
+                    <ul class="ts-list">
+                        <template for:each={decoratedSettlements} for:item="st">
+                            <li key={st.key} class="ts-settle-row">
+                                <div>
+                                    <strong>{st.fromMemberName}</strong> pays <strong>{st.toMemberName}</strong>
+                                    <p class="ts-amt">INR {st.formattedAmount}</p>
+                                </div>
+                                <lightning-button
+                                    label="Mark Settled"
+                                    variant="brand"
+                                    data-from={st.fromMemberId}
+                                    data-to={st.toMemberId}
+                                    data-amt={st.amount}
+                                    data-from-name={st.fromMemberName}
+                                    data-to-name={st.toMemberName}
+                                    onclick={handleRecordSettlement}
+                                    disabled={isBusy}
+                                ></lightning-button>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+                <template lwc:else>
+                    <p class="ts-settled-all">All group balances are settled!</p>
+                </template>
+            </section>
+        </div>
+    </div>
+</template>

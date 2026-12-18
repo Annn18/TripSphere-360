@@ -1,0 +1,6 @@
+# List files or directories to ignore when deploying or retrieving source
+package.xml
+**/jsconfig.json
+**/.eslintrc.json
+**/__tests__/**
+**/*.test.js

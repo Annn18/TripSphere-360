@@ -1,0 +1,267 @@
+<template>
+    <div class="ts-explorer">
+        <header class="ts-explorer__header">
+            <div>
+                <h1 class="ts-explorer__title">Destination Explorer</h1>
+                <p class="ts-explorer__subtitle">
+                    Discover curated destinations by region, category, season, and daily travel budget.
+                </p>
+            </div>
+            <div class="ts-explorer__header-actions">
+                <lightning-button
+                    label="New Destination"
+                    icon-name="utility:add"
+                    variant="brand"
+                    onclick={handleOpenCreateModal}
+                ></lightning-button>
+            </div>
+        </header>
+
+        <section class="ts-filters" aria-label="Destination filters">
+            <div class="ts-filters__grid">
+                <lightning-input
+                    type="search"
+                    label="Search City, Country, or Activity"
+                    placeholder="e.g., Manali, Goa, Trekking..."
+                    value={searchTerm}
+                    onchange={handleSearchChange}
+                ></lightning-input>
+
+                <lightning-combobox
+                    label="Category"
+                    value={selectedCategory}
+                    options={categoryOptions}
+                    onchange={handleCategoryChange}
+                ></lightning-combobox>
+
+                <lightning-combobox
+                    label="Region"
+                    value={selectedRegion}
+                    options={regionOptions}
+                    onchange={handleRegionChange}
+                ></lightning-combobox>
+
+                <lightning-combobox
+                    label="Best Season"
+                    value={selectedSeason}
+                    options={seasonOptions}
+                    onchange={handleSeasonChange}
+                ></lightning-combobox>
+
+                <lightning-input
+                    type="number"
+                    label="Max Budget (INR)"
+                    placeholder="Any budget"
+                    value={maxBudget}
+                    min="0"
+                    onchange={handleBudgetChange}
+                ></lightning-input>
+
+                <div class="ts-filters__toggles">
+                    <lightning-input
+                        type="toggle"
+                        label="Popular Only"
+                        checked={popularOnly}
+                        onchange={handlePopularToggle}
+                    ></lightning-input>
+                    <lightning-button
+                        label="Reset"
+                        variant="neutral"
+                        onclick={handleResetFilters}
+                    ></lightning-button>
+                </div>
+            </div>
+        </section>
+
+        <template lwc:if={isLoading}>
+            <div class="ts-spinner-wrap">
+                <lightning-spinner alternative-text="Loading destinations" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:if={errorMessage}>
+            <div class="ts-error-banner" role="alert">
+                <lightning-icon icon-name="utility:error" size="small" variant="inverse"></lightning-icon>
+                <span>{errorMessage}</span>
+            </div>
+        </template>
+
+        <template lwc:if={hasDestinations}>
+            <div class="ts-results-bar">
+                <span>Showing <strong>{destinations.length}</strong> destination(s)</span>
+            </div>
+            <div class="ts-grid">
+                <template for:each={destinations} for:item="dest">
+                    <c-destination-card
+                        key={dest.Id}
+                        destination={dest}
+                        onviewdetails={handleViewDetails}
+                        onplantrip={handlePlanTrip}
+                    ></c-destination-card>
+                </template>
+            </div>
+        </template>
+
+        <template lwc:elseif={showEmptyState}>
+            <div class="ts-empty">
+                <lightning-icon icon-name="utility:travel_and_places" size="large"></lightning-icon>
+                <h2>No matching destinations found</h2>
+                <p>Try clearing filters or add a new destination to your TripSphere 360 catalog.</p>
+            </div>
+        </template>
+
+        <!-- Detail Modal -->
+        <template lwc:if={isDetailModalOpen}>
+            <section
+                role="dialog"
+                tabindex="-1"
+                aria-modal="true"
+                aria-labelledby="dest-detail-heading"
+                class="slds-modal slds-fade-in-open slds-modal_medium"
+            >
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <lightning-button-icon
+                            icon-name="utility:close"
+                            alternative-text="Close"
+                            class="slds-modal__close"
+                            onclick={handleCloseDetailModal}
+                        ></lightning-button-icon>
+                        <h2 id="dest-detail-heading" class="slds-modal__title slds-hyphenate">
+                            {selectedDetail.destination.Name}
+                        </h2>
+                        <p class="slds-text-color_weak slds-m-top_xx-small">
+                            {selectedDetail.destination.City__c}, {selectedDetail.destination.Country__c} ({selectedDetail.destination.Region__c})
+                        </p>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <div class="ts-detail-summary">
+                            <p>{selectedDetail.destination.Description__c}</p>
+                            <div class="ts-detail-metrics">
+                                <div class="ts-metric-box">
+                                    <span class="ts-metric-box__label">Category</span>
+                                    <span class="ts-metric-box__val">{selectedDetail.destination.Category__c}</span>
+                                </div>
+                                <div class="ts-metric-box">
+                                    <span class="ts-metric-box__label">Best Season</span>
+                                    <span class="ts-metric-box__val">{selectedDetail.destination.Best_Season__c}</span>
+                                </div>
+                                <div class="ts-metric-box">
+                                    <span class="ts-metric-box__label">Daily Cost</span>
+                                    <span class="ts-metric-box__val">
+                                        <lightning-formatted-number
+                                            value={selectedDetail.destination.Estimated_Daily_Cost__c}
+                                            format-style="currency"
+                                            currency-code="INR"
+                                        ></lightning-formatted-number>
+                                    </span>
+                                </div>
+                                <div class="ts-metric-box">
+                                    <span class="ts-metric-box__label">Emergency Helpline</span>
+                                    <span class="ts-metric-box__val">{selectedDetail.destination.Emergency_Helpline__c}</span>
+                                </div>
+                            </div>
+
+                            <template lwc:if={selectedDetail.packages.length}>
+                                <h3 class="ts-section-heading">Available Travel Packages</h3>
+                                <div class="ts-package-list">
+                                    <template for:each={selectedDetail.packages} for:item="pkg">
+                                        <div key={pkg.Id} class="ts-package-item">
+                                            <div>
+                                                <strong>{pkg.Name}</strong>
+                                                <p class="ts-package-meta">
+                                                    {pkg.Duration_Days__c} days • {pkg.Category__c}
+                                                </p>
+                                                <p class="ts-package-inc">{pkg.Inclusions__c}</p>
+                                            </div>
+                                            <div class="ts-package-price">
+                                                <lightning-formatted-number
+                                                    value={pkg.Base_Price__c}
+                                                    format-style="currency"
+                                                    currency-code="INR"
+                                                ></lightning-formatted-number>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button label="Close" onclick={handleCloseDetailModal}></lightning-button>
+                        <lightning-button
+                            label="Plan Trip Here"
+                            variant="brand"
+                            onclick={handlePlanFromModal}
+                        ></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+        <!-- Create Destination Modal -->
+        <template lwc:if={isCreateModalOpen}>
+            <section
+                role="dialog"
+                tabindex="-1"
+                aria-modal="true"
+                aria-labelledby="create-dest-heading"
+                class="slds-modal slds-fade-in-open slds-modal_medium"
+            >
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <lightning-button-icon
+                            icon-name="utility:close"
+                            alternative-text="Close"
+                            class="slds-modal__close"
+                            onclick={handleCloseCreateModal}
+                        ></lightning-button-icon>
+                        <h2 id="create-dest-heading" class="slds-modal__title">Add New Destination</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <div class="ts-form-grid">
+                            <lightning-input label="Destination Name" data-field="Name" value={newDest.Name} onchange={handleNewFieldChange} required></lightning-input>
+                            <lightning-input label="City" data-field="City__c" value={newDest.City__c} onchange={handleNewFieldChange} required></lightning-input>
+                            <lightning-input label="Country" data-field="Country__c" value={newDest.Country__c} onchange={handleNewFieldChange} required></lightning-input>
+                            <lightning-combobox label="Region" data-field="Region__c" value={newDest.Region__c} options={plainRegionOptions} onchange={handleNewFieldChange}></lightning-combobox>
+                            <lightning-combobox label="Category" data-field="Category__c" value={newDest.Category__c} options={plainCategoryOptions} onchange={handleNewFieldChange}></lightning-combobox>
+                            <lightning-combobox label="Best Season" data-field="Best_Season__c" value={newDest.Best_Season__c} options={plainSeasonOptions} onchange={handleNewFieldChange}></lightning-combobox>
+                            <lightning-input type="number" label="Estimated Daily Cost (INR)" data-field="Estimated_Daily_Cost__c" value={newDest.Estimated_Daily_Cost__c} onchange={handleNewFieldChange}></lightning-input>
+                            <lightning-input type="number" label="Estimated Total Cost (INR)" data-field="Estimated_Cost__c" value={newDest.Estimated_Cost__c} onchange={handleNewFieldChange}></lightning-input>
+                            <lightning-input type="url" label="Image URL" data-field="Image_URL__c" value={newDest.Image_URL__c} onchange={handleNewFieldChange}></lightning-input>
+                            <lightning-input type="tel" label="Emergency Helpline" data-field="Emergency_Helpline__c" value={newDest.Emergency_Helpline__c} onchange={handleNewFieldChange}></lightning-input>
+                        </div>
+                        <lightning-textarea
+                            class="slds-m-top_small"
+                            label="Recommended Activities (comma-separated)"
+                            data-field="Recommended_Activities__c"
+                            value={newDest.Recommended_Activities__c}
+                            onchange={handleNewFieldChange}
+                        ></lightning-textarea>
+                        <lightning-textarea
+                            class="slds-m-top_small"
+                            label="Description"
+                            data-field="Description__c"
+                            value={newDest.Description__c}
+                            onchange={handleNewFieldChange}
+                        ></lightning-textarea>
+                        <lightning-input
+                            class="slds-m-top_small"
+                            type="checkbox"
+                            label="Mark as Popular Destination"
+                            data-field="Is_Popular__c"
+                            checked={newDest.Is_Popular__c}
+                            onchange={handleNewCheckboxChange}
+                        ></lightning-input>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button label="Cancel" onclick={handleCloseCreateModal}></lightning-button>
+                        <lightning-button label="Save Destination" variant="brand" onclick={handleSaveDestination} disabled={isSaving}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

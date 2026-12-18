@@ -1,0 +1,200 @@
+:host {
+    display: block;
+}
+
+.ts-matchmaker {
+    background: #f8fafc;
+    padding: 1.25rem;
+    border-radius: 0.85rem;
+}
+
+.ts-mm-header {
+    background: linear-gradient(135deg, #0f2942 0%, #0369a1 100%);
+    color: #ffffff;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.ts-mm-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.ts-mm-title {
+    margin: 0.5rem 0 0.25rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.ts-mm-subtitle {
+    margin: 0;
+    color: #e0f2fe;
+    font-size: 0.9rem;
+}
+
+.ts-mm-form-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.ts-mm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.75rem;
+}
+
+.ts-mm-actions {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.ts-mm-results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.ts-mm-results-header h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0f2942;
+}
+
+.ts-engine-tag {
+    font-size: 0.75rem;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    font-weight: 600;
+}
+
+.ts-mm-results {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.ts-match-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: 76px 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(15, 41, 66, 0.06);
+}
+
+@media (max-width: 720px) {
+    .ts-match-card {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ts-match-card__score {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0d9488 0%, #0ea5e9 100%);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.ts-score-num {
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.ts-score-lbl {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+}
+
+.ts-match-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.ts-match-card__top h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f2942;
+}
+
+.ts-match-loc {
+    margin: 0.15rem 0 0;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.ts-match-budget {
+    text-align: right;
+}
+
+.ts-budget-lbl {
+    display: block;
+    font-size: 0.7rem;
+    color: #64748b;
+}
+
+.ts-budget-val {
+    font-weight: 700;
+    color: #0f2942;
+}
+
+.ts-match-reason {
+    margin: 0.5rem 0;
+    font-size: 0.84rem;
+    color: #334155;
+}
+
+.ts-match-activities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.ts-act-pill {
+    font-size: 0.72rem;
+    background: #f1f5f9;
+    color: #0f2942;
+    padding: 0.15rem 0.5rem;
+    border-radius: 9999px;
+}
+
+.ts-spinner-wrap {
+    position: relative;
+    min-height: 8rem;
+}
+
+.ts-error-banner {
+    background: #dc2626;
+    color: #ffffff;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+}

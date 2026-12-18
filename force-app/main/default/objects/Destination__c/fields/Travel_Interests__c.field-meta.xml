@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Travel_Interests__c</fullName>
+    <label>Travel Interests</label>
+    <required>false</required>
+    <visibleLines>4</visibleLines>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Trekking</fullName>
+                <default>false</default>
+                <label>Trekking</label>
+            </value>
+            <value>
+                <fullName>Culture</fullName>
+                <default>false</default>
+                <label>Culture</label>
+            </value>
+            <value>
+                <fullName>Food &amp; Culinary</fullName>
+                <default>false</default>
+                <label>Food &amp; Culinary</label>
+            </value>
+            <value>
+                <fullName>Photography</fullName>
+                <default>false</default>
+                <label>Photography</label>
+            </value>
+            <value>
+                <fullName>Beaches &amp; Water Sports</fullName>
+                <default>false</default>
+                <label>Beaches &amp; Water Sports</label>
+            </value>
+            <value>
+                <fullName>Spiritual</fullName>
+                <default>false</default>
+                <label>Spiritual</label>
+            </value>
+            <value>
+                <fullName>Nightlife</fullName>
+                <default>false</default>
+                <label>Nightlife</label>
+            </value>
+            <value>
+                <fullName>Wildlife Safari</fullName>
+                <default>false</default>
+                <label>Wildlife Safari</label>
+            </value>
+            <value>
+                <fullName>Wellness &amp; Spa</fullName>
+                <default>false</default>
+                <label>Wellness &amp; Spa</label>
+            </value>
+            <value>
+                <fullName>Budget Backpacking</fullName>
+                <default>false</default>
+                <label>Budget Backpacking</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <type>MultiselectPicklist</type>
+</CustomField>

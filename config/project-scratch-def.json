@@ -1,0 +1,10 @@
+{
+  "orgName": "CRM Sales & Lead Management",
+  "edition": "Developer",
+  "features": ["EnableSetPasswordInApi"],
+  "settings": {
+    "lightningExperienceSettings": {
+      "enableS1DesktopEnabled": true
+    }
+  }
+}

@@ -1,0 +1,123 @@
+:host {
+    display: block;
+}
+
+.ts-analytics {
+    background: #f8fafc;
+    padding: 1.25rem;
+    border-radius: 0.85rem;
+}
+
+.ts-an-header {
+    margin-bottom: 1rem;
+}
+
+.ts-an-title {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #0f2942;
+}
+
+.ts-an-subtitle {
+    margin: 0.2rem 0 0;
+    color: #475569;
+    font-size: 0.9rem;
+}
+
+.ts-an-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+}
+
+.ts-an-kpi {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.ts-an-kpi__lbl {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+}
+
+.ts-an-kpi__val {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0f2942;
+}
+
+.ts-an-charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1rem;
+}
+
+.ts-an-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1.1rem;
+}
+
+.ts-an-card h2 {
+    margin: 0 0 0.85rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f2942;
+}
+
+.ts-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.ts-bar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: #334155;
+    margin-bottom: 0.25rem;
+}
+
+.ts-bar-track {
+    height: 8px;
+    background: #f1f5f9;
+    border-radius: 9999px;
+    overflow: hidden;
+}
+
+.ts-bar-fill {
+    height: 100%;
+    border-radius: 9999px;
+}
+
+.ts-bar-fill--teal { background: #0d9488; }
+.ts-bar-fill--sky { background: #0ea5e9; }
+.ts-bar-fill--navy { background: #0f2942; }
+
+.ts-muted {
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+.ts-spinner-wrap {
+    position: relative;
+    min-height: 8rem;
+}
+
+.ts-error-banner {
+    background: #dc2626;
+    color: #ffffff;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+}

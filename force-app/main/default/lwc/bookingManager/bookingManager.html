@@ -1,0 +1,166 @@
+<template>
+    <div class="ts-bookings">
+        <header class="ts-bm-header">
+            <div>
+                <h2 class="ts-bm-title">Booking Management</h2>
+                <p class="ts-bm-subtitle">
+                    Track hotel, flight, train, bus, cab, and activity reservations linked to your trips.
+                </p>
+            </div>
+            <lightning-button
+                label="Add Booking"
+                icon-name="utility:add"
+                variant="brand"
+                onclick={handleOpenNew}
+            ></lightning-button>
+        </header>
+
+        <div class="ts-sim-notice" role="note">
+            <lightning-icon icon-name="utility:info" size="x-small"></lightning-icon>
+            <span>
+                <strong>Simulated / Manually Managed Ledger:</strong> Without a connected external booking provider API,
+                reservations recorded here do not place live third-party bookings.
+            </span>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <div class="ts-spinner-wrap">
+                <lightning-spinner alternative-text="Loading bookings" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:if={errorMessage}>
+            <div class="ts-error-banner" role="alert">{errorMessage}</div>
+        </template>
+
+        <template lwc:if={hasBookings}>
+            <div class="ts-booking-list">
+                <template for:each={bookings} for:item="b">
+                    <article key={b.Id} class="ts-booking-card">
+                        <div class="ts-booking-card__top">
+                            <div>
+                                <div class="ts-booking-badges">
+                                    <span class="ts-type-pill">{b.Booking_Type__c}</span>
+                                    <span class={b.statusClass}>{b.Status__c}</span>
+                                    <template lwc:if={b.Is_Simulated__c}>
+                                        <span class="ts-sim-pill">Simulated / Manual</span>
+                                    </template>
+                                </div>
+                                <h3 class="ts-booking-provider">{b.Provider_Name__c}</h3>
+                                <p class="ts-booking-meta">
+                                    {b.Name} • Ref: <strong>{b.refLabel}</strong>
+                                    <template lwc:if={b.tripName}> • Trip: {b.tripName}</template>
+                                </p>
+                            </div>
+                            <div class="ts-booking-amount">
+                                <lightning-formatted-number
+                                    value={b.Amount__c}
+                                    format-style="currency"
+                                    currency-code="INR"
+                                    maximum-fraction-digits="0"
+                                ></lightning-formatted-number>
+                            </div>
+                        </div>
+
+                        <template lwc:if={b.Confirmation_Notes__c}>
+                            <p class="ts-booking-notes">{b.Confirmation_Notes__c}</p>
+                        </template>
+
+                        <template lwc:if={b.Status_History__c}>
+                            <details class="ts-history">
+                                <summary>Booking History</summary>
+                                <pre class="ts-history-pre">{b.Status_History__c}</pre>
+                            </details>
+                        </template>
+
+                        <div class="ts-booking-actions">
+                            <template lwc:if={b.canConfirm}>
+                                <lightning-button
+                                    label="Confirm"
+                                    variant="success"
+                                    data-id={b.Id}
+                                    data-status="Confirmed"
+                                    onclick={handleStatusChange}
+                                ></lightning-button>
+                            </template>
+                            <template lwc:if={b.canCancel}>
+                                <lightning-button
+                                    label="Cancel Booking"
+                                    variant="neutral"
+                                    data-id={b.Id}
+                                    data-name={b.Provider_Name__c}
+                                    onclick={handleCancelBooking}
+                                ></lightning-button>
+                            </template>
+                            <lightning-button
+                                label="Edit"
+                                variant="neutral"
+                                data-id={b.Id}
+                                onclick={handleEdit}
+                            ></lightning-button>
+                            <lightning-button-icon
+                                icon-name="utility:delete"
+                                alternative-text="Delete booking"
+                                title="Delete booking"
+                                data-id={b.Id}
+                                data-name={b.Provider_Name__c}
+                                onclick={handleDelete}
+                            ></lightning-button-icon>
+                        </div>
+                    </article>
+                </template>
+            </div>
+        </template>
+
+        <template lwc:elseif={showEmpty}>
+            <div class="ts-empty">
+                <p>No bookings recorded yet. Click <strong>Add Booking</strong> to log a hotel, flight, train, bus, cab, or activity reservation.</p>
+            </div>
+        </template>
+
+        <template lwc:if={isModalOpen}>
+            <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open slds-modal_medium">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <lightning-button-icon
+                            icon-name="utility:close"
+                            alternative-text="Close"
+                            class="slds-modal__close"
+                            onclick={handleCloseModal}
+                        ></lightning-button-icon>
+                        <h2 class="slds-modal__title">{modalTitle}</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <div class="ts-form-grid">
+                            <template lwc:if={needsTripPicker}>
+                                <lightning-combobox
+                                    label="Trip"
+                                    value={form.Trip__c}
+                                    options={tripOptions}
+                                    data-field="Trip__c"
+                                    onchange={handleFieldChange}
+                                    required
+                                ></lightning-combobox>
+                            </template>
+                            <lightning-combobox label="Booking Type" value={form.Booking_Type__c} options={typeOptions} data-field="Booking_Type__c" onchange={handleFieldChange} required></lightning-combobox>
+                            <lightning-input label="Provider Name" value={form.Provider_Name__c} data-field="Provider_Name__c" onchange={handleFieldChange} required></lightning-input>
+                            <lightning-input label="Reservation Reference" value={form.Booking_Reference__c} data-field="Booking_Reference__c" onchange={handleFieldChange} placeholder="Auto-generated if Confirmed"></lightning-input>
+                            <lightning-combobox label="Status" value={form.Status__c} options={statusOptions} data-field="Status__c" onchange={handleFieldChange}></lightning-combobox>
+                            <lightning-input type="number" label="Amount (INR)" value={form.Amount__c} min="0" data-field="Amount__c" onchange={handleNumberChange} required></lightning-input>
+                            <lightning-input type="date" label="Booking Date" value={form.Booking_Date__c} data-field="Booking_Date__c" onchange={handleFieldChange}></lightning-input>
+                            <lightning-input type="datetime" label="Check-In / Departure" value={form.Check_In_Date__c} data-field="Check_In_Date__c" onchange={handleFieldChange}></lightning-input>
+                            <lightning-input type="datetime" label="Check-Out / Arrival" value={form.Check_Out_Date__c} data-field="Check_Out_Date__c" onchange={handleFieldChange}></lightning-input>
+                        </div>
+                        <lightning-textarea class="slds-m-top_small" label="Confirmation Notes" value={form.Confirmation_Notes__c} data-field="Confirmation_Notes__c" onchange={handleFieldChange}></lightning-textarea>
+                        <lightning-input class="slds-m-top_small" type="checkbox" label="Manually Managed / Simulated Reservation" checked={form.Is_Simulated__c} data-field="Is_Simulated__c" onchange={handleCheckboxChange}></lightning-input>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button label="Cancel" onclick={handleCloseModal}></lightning-button>
+                        <lightning-button label="Save Booking" variant="brand" onclick={handleSave} disabled={isBusy}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

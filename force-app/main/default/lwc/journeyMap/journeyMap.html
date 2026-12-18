@@ -1,0 +1,73 @@
+<template>
+    <div class="ts-journey">
+        <header class="ts-jm-header">
+            <div>
+                <h2 class="ts-jm-title">Journey Optimizer &amp; Interactive Map</h2>
+                <p class="ts-jm-subtitle">Visualize planned stops, estimate travel distance &amp; duration, and optimize visiting order.</p>
+            </div>
+            <template lwc:if={canApplyOptimization}>
+                <lightning-button
+                    label="Apply Optimized Stop Order"
+                    icon-name="utility:routing_offline"
+                    variant="brand"
+                    onclick={handleApplyOptimizedOrder}
+                    disabled={isBusy}
+                ></lightning-button>
+            </template>
+        </header>
+
+        <template lwc:if={isLoading}>
+            <div class="ts-spinner-wrap">
+                <lightning-spinner alternative-text="Loading journey map" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:if={errorMessage}>
+            <div class="ts-error-banner" role="alert">{errorMessage}</div>
+        </template>
+
+        <template lwc:if={hasPlan}>
+            <div class="ts-source-note">{plan.dataSourceLabel}</div>
+
+            <div class="ts-jm-metrics">
+                <div class="ts-jm-stat">
+                    <span>Current Route Distance</span>
+                    <strong>{plan.currentDistanceKm} km</strong>
+                </div>
+                <div class="ts-jm-stat">
+                    <span>Est. Travel Time</span>
+                    <strong>{plan.estimatedDurationMinutes} mins</strong>
+                </div>
+                <div class="ts-jm-stat">
+                    <span>Optimized Distance</span>
+                    <strong>{plan.optimizedDistanceKm} km</strong>
+                </div>
+            </div>
+
+            <div class="ts-jm-layout">
+                <div class="ts-map-box">
+                    <lightning-map
+                        map-markers={mapMarkers}
+                        markers-title={plan.destinationName}
+                        list-view="visible"
+                    ></lightning-map>
+                </div>
+
+                <div class="ts-route-list">
+                    <h3>Suggested Efficient Order</h3>
+                    <ol class="ts-stop-list">
+                        <template for:each={optimizedStops} for:item="stop">
+                            <li key={stop.key} class="ts-stop-item">
+                                <span class="ts-stop-num">{stop.orderNum}</span>
+                                <div>
+                                    <strong>{stop.title}</strong>
+                                    <p class="ts-stop-sub">Day {stop.dayNumber} • {stop.locationName}</p>
+                                </div>
+                            </li>
+                        </template>
+                    </ol>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

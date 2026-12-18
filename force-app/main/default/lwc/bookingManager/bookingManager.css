@@ -1,0 +1,169 @@
+:host {
+    display: block;
+}
+
+.ts-bookings {
+    background: #f8fafc;
+    padding: 1rem;
+    border-radius: 0.75rem;
+}
+
+.ts-bm-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.ts-bm-title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0f2942;
+}
+
+.ts-bm-subtitle {
+    margin: 0.2rem 0 0;
+    font-size: 0.85rem;
+    color: #475569;
+}
+
+.ts-sim-notice {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #e0f2fe;
+    border: 1px solid #bae6fd;
+    color: #0f2942;
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.5rem;
+    font-size: 0.82rem;
+    margin-bottom: 1rem;
+}
+
+.ts-booking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.ts-booking-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1rem;
+}
+
+.ts-booking-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.ts-booking-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.35rem;
+}
+
+.ts-type-pill,
+.ts-status-pill,
+.ts-sim-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.15rem 0.55rem;
+    border-radius: 9999px;
+}
+
+.ts-type-pill { background: #0f2942; color: #ffffff; }
+.ts-sim-pill { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+.ts-status--pending { background: #fef3c7; color: #b45309; }
+.ts-status--confirmed { background: #ccfbf1; color: #0f766e; }
+.ts-status--completed { background: #dcfce7; color: #15803d; }
+.ts-status--cancelled { background: #fee2e2; color: #b91c1c; }
+.ts-status--failed { background: #fecaca; color: #991b1b; }
+
+.ts-booking-provider {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f2942;
+}
+
+.ts-booking-meta {
+    margin: 0.15rem 0 0;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.ts-booking-amount {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0f2942;
+}
+
+.ts-booking-notes {
+    margin: 0.5rem 0 0;
+    font-size: 0.83rem;
+    color: #334155;
+}
+
+.ts-history {
+    margin-top: 0.5rem;
+    font-size: 0.78rem;
+    color: #475569;
+}
+
+.ts-history-pre {
+    margin: 0.35rem 0 0;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.4rem;
+    padding: 0.5rem;
+    white-space: pre-wrap;
+    font-family: inherit;
+    font-size: 0.75rem;
+}
+
+.ts-booking-actions {
+    margin-top: 0.75rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: center;
+}
+
+.ts-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.75rem;
+}
+
+.ts-empty {
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 0.75rem;
+    padding: 2rem;
+    text-align: center;
+    color: #475569;
+}
+
+.ts-spinner-wrap {
+    position: relative;
+    min-height: 8rem;
+}
+
+.ts-error-banner {
+    background: #dc2626;
+    color: #ffffff;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    margin-bottom: 0.75rem;
+}

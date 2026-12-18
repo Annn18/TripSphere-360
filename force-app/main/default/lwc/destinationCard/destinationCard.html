@@ -1,0 +1,78 @@
+<template>
+    <article class="ts-dest-card">
+        <div class="ts-dest-card__media" style={fallbackStyle}>
+            <template lwc:if={showImage}>
+                <img
+                    src={destination.Image_URL__c}
+                    alt={destination.Name}
+                    class="ts-dest-card__img"
+                    onerror={handleImageError}
+                />
+            </template>
+            <div class="ts-dest-card__overlay">
+                <span class="ts-pill ts-pill--category">{destination.Category__c}</span>
+                <template lwc:if={destination.Is_Popular__c}>
+                    <span class="ts-pill ts-pill--popular">Popular</span>
+                </template>
+            </div>
+        </div>
+
+        <div class="ts-dest-card__body">
+            <div class="ts-dest-card__header">
+                <h3 class="ts-dest-card__title">{destination.Name}</h3>
+                <p class="ts-dest-card__location">{locationLabel}</p>
+            </div>
+
+            <div class="ts-dest-card__meta">
+                <span class="ts-meta-chip" title="Best Season">
+                    <lightning-icon icon-name="utility:event" size="xx-small" alternative-text="Season"></lightning-icon>
+                    <span>{bestSeasonLabel}</span>
+                </span>
+                <span class="ts-meta-chip" title="Ideal Weather">
+                    <lightning-icon icon-name="utility:sunny" size="xx-small" alternative-text="Weather"></lightning-icon>
+                    <span>{weatherLabel}</span>
+                </span>
+            </div>
+
+            <p class="ts-dest-card__desc">{shortDescription}</p>
+
+            <template lwc:if={activityPreview.length}>
+                <div class="ts-activities">
+                    <span class="ts-activities__label">Top Activities:</span>
+                    <div class="ts-activities__list">
+                        <template for:each={activityPreview} for:item="act">
+                            <span key={act} class="ts-act-tag">{act}</span>
+                        </template>
+                    </div>
+                </div>
+            </template>
+
+            <div class="ts-dest-card__footer">
+                <div class="ts-price">
+                    <span class="ts-price__label">Est. Daily Cost</span>
+                    <span class="ts-price__value">
+                        <lightning-formatted-number
+                            value={dailyCost}
+                            format-style="currency"
+                            currency-code="INR"
+                            maximum-fraction-digits="0"
+                        ></lightning-formatted-number>
+                        <span class="ts-price__unit">/day</span>
+                    </span>
+                </div>
+                <div class="ts-actions">
+                    <lightning-button
+                        label="Details"
+                        variant="neutral"
+                        onclick={handleViewDetails}
+                    ></lightning-button>
+                    <lightning-button
+                        label="Plan Trip"
+                        variant="brand"
+                        onclick={handlePlanTrip}
+                    ></lightning-button>
+                </div>
+            </div>
+        </div>
+    </article>
+</template>

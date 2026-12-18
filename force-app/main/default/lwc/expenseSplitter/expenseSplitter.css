@@ -1,0 +1,85 @@
+:host {
+    display: block;
+}
+
+.ts-sp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1rem;
+}
+
+.ts-sp-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1rem;
+}
+
+.ts-sp-card h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f2942;
+}
+
+.ts-note {
+    margin: 0 0 0.75rem;
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.ts-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.ts-bal-row,
+.ts-settle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    background: #f8fafc;
+    border-radius: 0.5rem;
+}
+
+.ts-sub {
+    margin: 0.1rem 0 0;
+    font-size: 0.76rem;
+    color: #64748b;
+}
+
+.ts-amt {
+    margin: 0.1rem 0 0;
+    font-weight: 700;
+    color: #0f2942;
+}
+
+.ts-bal-badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 9999px;
+}
+
+.ts-bal--pos { background: #dcfce7; color: #15803d; }
+.ts-bal--neg { background: #fee2e2; color: #b91c1c; }
+.ts-bal--zero { background: #e2e8f0; color: #475569; }
+
+.ts-settled-all {
+    margin: 0;
+    color: #0d9488;
+    font-weight: 600;
+    font-size: 0.88rem;
+}
+
+.ts-muted {
+    color: #64748b;
+    font-size: 0.85rem;
+    margin: 0;
+}

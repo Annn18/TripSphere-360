@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Travel_Preferences__c</fullName>
+    <label>Travel Preferences</label>
+    <required>false</required>
+    <visibleLines>4</visibleLines>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Luxury</fullName>
+                <default>false</default>
+                <label>Luxury</label>
+            </value>
+            <value>
+                <fullName>Budget</fullName>
+                <default>false</default>
+                <label>Budget</label>
+            </value>
+            <value>
+                <fullName>Adventure</fullName>
+                <default>false</default>
+                <label>Adventure</label>
+            </value>
+            <value>
+                <fullName>Family Friendly</fullName>
+                <default>false</default>
+                <label>Family Friendly</label>
+            </value>
+            <value>
+                <fullName>Solo</fullName>
+                <default>false</default>
+                <label>Solo</label>
+            </value>
+            <value>
+                <fullName>Eco-Friendly</fullName>
+                <default>false</default>
+                <label>Eco-Friendly</label>
+            </value>
+            <value>
+                <fullName>Cultural</fullName>
+                <default>false</default>
+                <label>Cultural</label>
+            </value>
+            <value>
+                <fullName>Relaxation</fullName>
+                <default>false</default>
+                <label>Relaxation</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <type>MultiselectPicklist</type>
+</CustomField>

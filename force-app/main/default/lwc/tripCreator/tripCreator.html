@@ -1,0 +1,134 @@
+<template>
+    <div class="ts-creator">
+        <div class="ts-creator__header">
+            <h2>{modalTitle}</h2>
+        </div>
+
+        <div class="ts-creator__grid">
+            <lightning-input
+                label="Trip Title"
+                value={trip.Name}
+                data-field="Name"
+                onchange={handleFieldChange}
+                required
+            ></lightning-input>
+
+            <lightning-combobox
+                label="Destination"
+                value={trip.Destination__c}
+                options={destinationOptions}
+                data-field="Destination__c"
+                onchange={handleDestinationChange}
+                placeholder="Select destination..."
+            ></lightning-combobox>
+
+            <lightning-combobox
+                label="Travel Package (Optional)"
+                value={trip.Travel_Package__c}
+                options={packageOptions}
+                data-field="Travel_Package__c"
+                onchange={handlePackageChange}
+                disabled={noPackagesForDestination}
+                placeholder="Custom trip or choose package"
+            ></lightning-combobox>
+
+            <lightning-combobox
+                label="Status"
+                value={trip.Status__c}
+                options={statusOptions}
+                data-field="Status__c"
+                onchange={handleFieldChange}
+            ></lightning-combobox>
+
+            <lightning-input
+                type="date"
+                label="Start Date"
+                value={trip.Start_Date__c}
+                data-field="Start_Date__c"
+                onchange={handleFieldChange}
+                required
+            ></lightning-input>
+
+            <lightning-input
+                type="date"
+                label="End Date"
+                value={trip.End_Date__c}
+                data-field="End_Date__c"
+                onchange={handleFieldChange}
+                required
+            ></lightning-input>
+
+            <lightning-input
+                type="number"
+                label="Budget (INR)"
+                value={trip.Budget__c}
+                min="0"
+                data-field="Budget__c"
+                onchange={handleNumberChange}
+                required
+            ></lightning-input>
+
+            <lightning-input
+                type="number"
+                label="Number of Travellers"
+                value={trip.Number_of_Travellers__c}
+                min="1"
+                data-field="Number_of_Travellers__c"
+                onchange={handleNumberChange}
+            ></lightning-input>
+
+            <lightning-input
+                label="Starting Location"
+                value={trip.Starting_Location__c}
+                data-field="Starting_Location__c"
+                onchange={handleFieldChange}
+                placeholder="e.g., Mumbai"
+            ></lightning-input>
+
+            <lightning-combobox
+                label="Weather Preference"
+                value={trip.Weather_Preference__c}
+                options={weatherOptions}
+                data-field="Weather_Preference__c"
+                onchange={handleFieldChange}
+            ></lightning-combobox>
+        </div>
+
+        <lightning-textarea
+            class="slds-m-top_small"
+            label="Description &amp; Notes"
+            value={trip.Description__c}
+            data-field="Description__c"
+            onchange={handleFieldChange}
+        ></lightning-textarea>
+
+        <div class="ts-creator__toggles">
+            <lightning-input
+                type="checkbox"
+                label="Group Trip (enable shared collaboration &amp; expense splitting)"
+                checked={trip.Is_Group_Trip__c}
+                data-field="Is_Group_Trip__c"
+                onchange={handleCheckboxChange}
+            ></lightning-input>
+
+            <template lwc:if={isNewTrip}>
+                <lightning-input
+                    type="checkbox"
+                    label="Auto-generate day-wise itinerary placeholders"
+                    checked={autoGenerateItinerary}
+                    onchange={handleAutoGenToggle}
+                ></lightning-input>
+            </template>
+        </div>
+
+        <div class="ts-creator__footer">
+            <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+            <lightning-button
+                label="Save Trip"
+                variant="brand"
+                onclick={handleSave}
+                disabled={isSaving}
+            ></lightning-button>
+        </div>
+    </div>
+</template>

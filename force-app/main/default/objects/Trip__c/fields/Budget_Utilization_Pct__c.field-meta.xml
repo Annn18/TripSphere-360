@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Budget_Utilization_Pct__c</fullName>
+    <label>Budget Utilization (%)</label>
+    <formula>IF(Budget__c &gt; 0, BLANKVALUE(Actual_Expense__c, 0) / Budget__c, 0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <precision>18</precision>
+    <scale>1</scale>
+    <type>Percent</type>
+</CustomField>

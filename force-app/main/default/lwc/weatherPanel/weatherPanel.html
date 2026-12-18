@@ -1,0 +1,67 @@
+<template>
+    <div class="ts-weather">
+        <header class="ts-w-header">
+            <div>
+                <h2 class="ts-w-title">Weather-Aware Travel Assistant</h2>
+                <p class="ts-w-subtitle">5-day destination forecast, weather advisories, and activity alternatives.</p>
+            </div>
+            <div class="ts-w-actions">
+                <lightning-button
+                    label="Refresh Forecast"
+                    icon-name="utility:refresh"
+                    onclick={handleRefresh}
+                    disabled={isLoading}
+                ></lightning-button>
+                <lightning-button
+                    label="Save Weather Alert"
+                    icon-name="utility:notification"
+                    variant="brand"
+                    onclick={handleSaveAlert}
+                    disabled={isLoading}
+                ></lightning-button>
+            </div>
+        </header>
+
+        <template lwc:if={isLoading}>
+            <div class="ts-spinner-wrap">
+                <lightning-spinner alternative-text="Fetching weather forecast" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:if={errorMessage}>
+            <div class="ts-error-banner" role="alert">{errorMessage}</div>
+        </template>
+
+        <template lwc:if={hasReport}>
+            <div class={sourceBannerClass} role="status">
+                <span><strong>Source:</strong> {report.dataSourceLabel}</span>
+            </div>
+
+            <div class="ts-advisory">
+                <strong>[{report.severity}] {report.destinationName}:</strong> {report.summaryAlert}
+            </div>
+
+            <div class="ts-forecast-grid">
+                <template for:each={report.dailyForecast} for:item="day">
+                    <article key={day.forecastDate} class="ts-day-wx">
+                        <span class="ts-wx-date">{day.forecastDate}</span>
+                        <strong class="ts-wx-cond">{day.condition}</strong>
+                        <p class="ts-wx-temp">{day.minTempC}°C – {day.maxTempC}°C</p>
+                        <span class="ts-wx-rain">Rain: {day.precipitationChance}%</span>
+                    </article>
+                </template>
+            </div>
+
+            <template lwc:if={report.alternativeSuggestions.length}>
+                <section class="ts-wx-suggestions">
+                    <h3>Weather-Smart Activity Recommendations</h3>
+                    <ul>
+                        <template for:each={report.alternativeSuggestions} for:item="tip">
+                            <li key={tip}>{tip}</li>
+                        </template>
+                    </ul>
+                </section>
+            </template>
+        </template>
+    </div>
+</template>

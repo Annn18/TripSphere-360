@@ -1,0 +1,340 @@
+<template>
+    <div class="dashboard-shell">
+        <div class="dashboard-header slds-p-around_medium slds-m-bottom_medium">
+            <div class="header-title-group">
+                <lightning-icon icon-name="standard:lead" size="medium" class="slds-m-right_small"></lightning-icon>
+                <div>
+                    <h1 class="slds-text-heading_medium slds-text-color_default">Sales &amp; Lead Pipeline</h1>
+                    <p class="slds-text-body_small slds-text-color_weak">
+                        Prioritize leads automatically, update stages, and log sales follow-ups.
+                    </p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <lightning-button
+                    label="Refresh"
+                    icon-name="utility:refresh"
+                    onclick={handleRefresh}
+                    class="slds-m-right_x-small"
+                ></lightning-button>
+                <lightning-button
+                    variant="brand"
+                    label="New Lead"
+                    icon-name="utility:add"
+                    onclick={openNewLeadModal}
+                ></lightning-button>
+            </div>
+        </div>
+
+        <div class="kpi-grid slds-m-bottom_medium">
+            <div class="kpi-card">
+                <div class="kpi-label">Active Leads</div>
+                <div class="kpi-value">{summary.totalLeads}</div>
+                <div class="kpi-sub">Warm: {summary.warmLeads} • Cold: {summary.coldLeads}</div>
+            </div>
+            <div class="kpi-card kpi-card--hot">
+                <div class="kpi-label">Hot Priority Leads</div>
+                <div class="kpi-value">{summary.hotLeads}</div>
+                <div class="kpi-sub">Score 70+ ready to close</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Pipeline Budget</div>
+                <div class="kpi-value">
+                    <lightning-formatted-number
+                        value={summary.totalPipelineBudget}
+                        format-style="currency"
+                        currency-code="USD"
+                        maximum-fraction-digits="0"
+                    ></lightning-formatted-number>
+                </div>
+                <div class="kpi-sub">Estimated open deal value</div>
+            </div>
+            <div class="kpi-card kpi-card--alert">
+                <div class="kpi-label">Follow-Ups Due</div>
+                <div class="kpi-value">{summary.followUpsDueCount}</div>
+                <div class="kpi-sub">Due today or overdue</div>
+            </div>
+        </div>
+
+        <div class="slds-grid slds-wrap slds-gutters_medium">
+            <div class={mainColumnClass}>
+                <lightning-card>
+                    <div slot="title" class="slds-text-heading_small">
+                        Pipeline Leads ({leads.length})
+                    </div>
+                    <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+                        <div class="filter-bar slds-m-bottom_medium">
+                            <div class="filter-search">
+                                <lightning-input
+                                    type="search"
+                                    label="Search Leads"
+                                    placeholder="Name, company, title, or email..."
+                                    value={searchTerm}
+                                    onchange={handleSearchChange}
+                                ></lightning-input>
+                            </div>
+                            <div class="filter-select">
+                                <lightning-combobox
+                                    label="Stage"
+                                    value={statusFilter}
+                                    options={statusFilterOptions}
+                                    onchange={handleStatusFilterChange}
+                                ></lightning-combobox>
+                            </div>
+                            <div class="filter-select">
+                                <lightning-combobox
+                                    label="Priority"
+                                    value={priorityFilter}
+                                    options={priorityFilterOptions}
+                                    onchange={handlePriorityFilterChange}
+                                ></lightning-combobox>
+                            </div>
+                        </div>
+
+                        <template lwc:if={isLoading}>
+                            <div class="slds-is-relative slds-p-vertical_large">
+                                <lightning-spinner alternative-text="Loading pipeline" size="small"></lightning-spinner>
+                            </div>
+                        </template>
+
+                        <template lwc:if={hasLeads}>
+                            <div class="table-scroll">
+                                <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                                    <thead>
+                                        <tr class="slds-line-height_reset">
+                                            <th scope="col"><div class="slds-truncate">Lead</div></th>
+                                            <th scope="col"><div class="slds-truncate">Stage</div></th>
+                                            <th scope="col"><div class="slds-truncate">Score</div></th>
+                                            <th scope="col"><div class="slds-truncate">Budget</div></th>
+                                            <th scope="col"><div class="slds-truncate">Next Follow-Up</div></th>
+                                            <th scope="col"><div class="slds-truncate">Actions</div></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template for:each={leads} for:item="row">
+                                            <tr key={row.id} class={row.rowClass}>
+                                                <td>
+                                                    <a
+                                                        href="javascript:void(0);"
+                                                        data-id={row.id}
+                                                        onclick={handleNavigateToLead}
+                                                        class="lead-link"
+                                                    >
+                                                        {row.name}
+                                                    </a>
+                                                    <div class="slds-text-body_small slds-text-color_weak">
+                                                        {row.company}
+                                                        <template lwc:if={row.title}> • {row.title}</template>
+                                                    </div>
+                                                </td>
+                                                <td class="stage-cell">
+                                                    <lightning-combobox
+                                                        variant="label-hidden"
+                                                        label="Stage"
+                                                        value={row.status}
+                                                        options={statusOptions}
+                                                        data-id={row.id}
+                                                        dropdown-alignment="auto"
+                                                        onchange={handleStageChange}
+                                                    ></lightning-combobox>
+                                                </td>
+                                                <td>
+                                                    <div class="score-cell">
+                                                        <span class="score-num">{row.leadScore}</span>
+                                                        <span class={row.tierBadgeClass}>{row.priorityTier}</span>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <template lwc:if={row.hasBudget}>
+                                                        <lightning-formatted-number
+                                                            value={row.estimatedBudget}
+                                                            format-style="currency"
+                                                            currency-code="USD"
+                                                            maximum-fraction-digits="0"
+                                                        ></lightning-formatted-number>
+                                                    </template>
+                                                    <template lwc:else>
+                                                        <span class="slds-text-color_weak">—</span>
+                                                    </template>
+                                                </td>
+                                                <td>
+                                                    <template lwc:if={row.nextFollowUpDate}>
+                                                        {row.nextFollowUpDate}
+                                                    </template>
+                                                    <template lwc:else>
+                                                        <span class="slds-text-color_weak">Unscheduled</span>
+                                                    </template>
+                                                </td>
+                                                <td>
+                                                    <lightning-button
+                                                        label="Follow-Ups"
+                                                        variant="neutral"
+                                                        data-id={row.id}
+                                                        onclick={handleSelectLead}
+                                                    ></lightning-button>
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </template>
+                        <template lwc:else>
+                            <div class="empty-state slds-p-vertical_large slds-text-align_center">
+                                <p class="slds-text-heading_small slds-m-bottom_x-small">No leads match your filters</p>
+                                <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_medium">
+                                    Create a new lead or clear your search/filter selections.
+                                </p>
+                                <lightning-button
+                                    variant="brand"
+                                    label="Create First Lead"
+                                    onclick={openNewLeadModal}
+                                ></lightning-button>
+                            </div>
+                        </template>
+                    </div>
+                </lightning-card>
+            </div>
+
+            <template lwc:if={selectedLeadId}>
+                <div class="slds-col slds-size_1-of-1 slds-large-size_4-of-12">
+                    <div class="detail-panel-header slds-m-bottom_x-small">
+                        <span class="slds-text-title_caps slds-text-color_weak">Selected Lead</span>
+                        <lightning-button-icon
+                            icon-name="utility:close"
+                            alternative-text="Close panel"
+                            onclick={handleClosePanel}
+                            size="small"
+                        ></lightning-button-icon>
+                    </div>
+                    <c-lead-quick-follow-up
+                        record-id={selectedLeadId}
+                        onfollowupchanged={handleFollowUpChanged}
+                    ></c-lead-quick-follow-up>
+                </div>
+            </template>
+        </div>
+
+        <template lwc:if={isModalOpen}>
+            <section
+                role="dialog"
+                tabindex="-1"
+                aria-modal="true"
+                aria-labelledby="new-lead-heading"
+                class="slds-modal slds-fade-in-open"
+            >
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <lightning-button-icon
+                            icon-name="utility:close"
+                            alternative-text="Close"
+                            onclick={closeNewLeadModal}
+                            class="slds-modal__close"
+                            variant="bare-inverse"
+                        ></lightning-button-icon>
+                        <h2 id="new-lead-heading" class="slds-modal__title slds-hyphenate">New CRM Lead</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <div class="slds-grid slds-wrap slds-gutters_small">
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input
+                                    name="firstName"
+                                    label="First Name"
+                                    value={newLead.firstName}
+                                    onchange={handleNewLeadInput}
+                                ></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input
+                                    name="lastName"
+                                    label="Last Name"
+                                    required
+                                    value={newLead.lastName}
+                                    onchange={handleNewLeadInput}
+                                ></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-top_small">
+                                <lightning-input
+                                    name="company"
+                                    label="Company"
+                                    required
+                                    value={newLead.company}
+                                    onchange={handleNewLeadInput}
+                                ></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-top_small">
+                                <lightning-input
+                                    name="title"
+                                    label="Title"
+                                    value={newLead.title}
+                                    onchange={handleNewLeadInput}
+                                ></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-top_small">
+                                <lightning-input
+                                    type="email"
+                                    name="email"
+                                    label="Email"
+                                    value={newLead.email}
+                                    onchange={handleNewLeadInput}
+                                ></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-top_small">
+                                <lightning-input
+                                    type="tel"
+                                    name="phone"
+                                    label="Phone"
+                                    value={newLead.phone}
+                                    onchange={handleNewLeadInput}
+                                ></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-3 slds-m-top_small">
+                                <lightning-combobox
+                                    name="rating"
+                                    label="Rating"
+                                    value={newLead.rating}
+                                    options={ratingOptions}
+                                    onchange={handleNewLeadInput}
+                                ></lightning-combobox>
+                            </div>
+                            <div class="slds-col slds-size_1-of-3 slds-m-top_small">
+                                <lightning-input
+                                    type="number"
+                                    name="estimatedBudget"
+                                    label="Estimated Budget"
+                                    formatter="currency"
+                                    step="100"
+                                    value={newLead.estimatedBudget}
+                                    onchange={handleNewLeadInput}
+                                ></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-3 slds-m-top_small">
+                                <lightning-input
+                                    type="date"
+                                    name="nextFollowUpDate"
+                                    label="Next Follow-Up"
+                                    value={newLead.nextFollowUpDate}
+                                    onchange={handleNewLeadInput}
+                                ></lightning-input>
+                            </div>
+                        </div>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button
+                            label="Cancel"
+                            onclick={closeNewLeadModal}
+                            class="slds-m-right_x-small"
+                        ></lightning-button>
+                        <lightning-button
+                            variant="brand"
+                            label="Create Lead"
+                            onclick={handleCreateLead}
+                            disabled={isCreating}
+                        ></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

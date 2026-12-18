@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Trip_Member__c</fullName>
+    <label>Trip Member</label>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <referenceTo>Trip_Member__c</referenceTo>
+    <relationshipLabel>Expense Shares</relationshipLabel>
+    <relationshipName>Expense_Shares</relationshipName>
+    <required>true</required>
+    <type>Lookup</type>
+</CustomField>

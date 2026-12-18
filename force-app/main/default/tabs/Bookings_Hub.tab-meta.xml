@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Manage simulated and manual travel bookings across trips</description>
+    <label>Bookings Hub</label>
+    <lwcComponent>bookingManager</lwcComponent>
+    <motif>Custom45: Ticket</motif>
+</CustomTab>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Role xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseAccessLevel>Edit</caseAccessLevel>
+    <contactAccessLevel>Edit</contactAccessLevel>
+    <description>TripSphere 360 travel agent role.</description>
+    <mayForecastManagerShare>false</mayForecastManagerShare>
+    <name>TripSphere Travel Agent</name>
+    <opportunityAccessLevel>Edit</opportunityAccessLevel>
+    <parentRole>TripSphere_VP_Operations</parentRole>
+</Role>

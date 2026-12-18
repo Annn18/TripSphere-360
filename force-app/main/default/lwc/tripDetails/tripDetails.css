@@ -1,0 +1,146 @@
+:host {
+    display: block;
+}
+
+.ts-trip-details {
+    background: #f8fafc;
+    padding: 1rem;
+    border-radius: 0.85rem;
+}
+
+.ts-td-hero {
+    background: linear-gradient(135deg, #0f2942 0%, #0d9488 100%);
+    color: #ffffff;
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.ts-td-status {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 0.15rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.ts-td-title {
+    margin: 0.35rem 0 0.2rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.ts-td-sub {
+    margin: 0;
+    color: #e0f2fe;
+    font-size: 0.85rem;
+}
+
+.ts-td-kpis {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.ts-td-kpi {
+    background: rgba(15, 41, 66, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0.6rem;
+    padding: 0.55rem 0.85rem;
+    min-width: 110px;
+}
+
+.ts-td-kpi__lbl {
+    display: block;
+    font-size: 0.7rem;
+    color: #cbd5e1;
+}
+
+.ts-td-kpi__val {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.ts-td-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.ts-ov-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1rem;
+}
+
+.ts-ov-card h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f2942;
+}
+
+.ts-dl {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+}
+
+.ts-dl dt {
+    font-size: 0.72rem;
+    color: #64748b;
+}
+
+.ts-dl dd {
+    margin: 0;
+    font-weight: 600;
+    color: #0f2942;
+}
+
+.ts-alert-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.ts-alert-item {
+    border-left: 3px solid #f59e0b;
+    background: #fffbeb;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.4rem;
+    font-size: 0.82rem;
+}
+
+.ts-alert-item p {
+    margin: 0.2rem 0 0;
+    color: #475569;
+}
+
+.ts-muted {
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+.ts-spinner-wrap {
+    position: relative;
+    min-height: 8rem;
+}
+
+.ts-error-banner {
+    background: #dc2626;
+    color: #ffffff;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+}

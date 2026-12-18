@@ -1,0 +1,137 @@
+:host {
+    display: block;
+}
+
+.ts-weather {
+    background: #f8fafc;
+    padding: 1rem;
+    border-radius: 0.75rem;
+}
+
+.ts-w-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+}
+
+.ts-w-title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0f2942;
+}
+
+.ts-w-subtitle {
+    margin: 0.2rem 0 0;
+    font-size: 0.85rem;
+    color: #475569;
+}
+
+.ts-w-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.ts-source-banner {
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.8rem;
+    margin-bottom: 0.75rem;
+}
+
+.ts-source--live {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.ts-source--demo {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.ts-advisory {
+    background: #ffffff;
+    border-left: 4px solid #0ea5e9;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    color: #0f2942;
+}
+
+.ts-forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.ts-day-wx {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.65rem;
+    padding: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.ts-wx-date {
+    font-size: 0.75rem;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.ts-wx-cond {
+    color: #0f2942;
+    font-size: 0.92rem;
+}
+
+.ts-wx-temp {
+    margin: 0;
+    font-weight: 700;
+    color: #0d9488;
+}
+
+.ts-wx-rain {
+    font-size: 0.76rem;
+    color: #0369a1;
+}
+
+.ts-wx-suggestions {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.65rem;
+    padding: 0.9rem 1rem;
+}
+
+.ts-wx-suggestions h3 {
+    margin: 0 0 0.45rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f2942;
+}
+
+.ts-wx-suggestions ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    color: #334155;
+    font-size: 0.85rem;
+}
+
+.ts-spinner-wrap {
+    position: relative;
+    min-height: 8rem;
+}
+
+.ts-error-banner {
+    background: #dc2626;
+    color: #ffffff;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+}

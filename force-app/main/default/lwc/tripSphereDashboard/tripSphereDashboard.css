@@ -1,0 +1,224 @@
+:host {
+    display: block;
+}
+
+.ts-home {
+    background: #f8fafc;
+    padding: 1.25rem;
+    border-radius: 0.85rem;
+}
+
+.ts-hero {
+    background: linear-gradient(135deg, #0f2942 0%, #164e63 55%, #0d9488 100%);
+    color: #ffffff;
+    border-radius: 0.85rem;
+    padding: 1.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 10px 24px -10px rgba(15, 41, 66, 0.35);
+}
+
+.ts-badge {
+    display: inline-block;
+    background: rgba(14, 165, 233, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #e0f2fe;
+    padding: 0.2rem 0.65rem;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.ts-hero__title {
+    margin: 0.45rem 0 0.2rem;
+    font-size: 1.55rem;
+    font-weight: 700;
+}
+
+.ts-hero__tagline {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 0.9rem;
+}
+
+.ts-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.ts-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.ts-kpi-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.ts-kpi-lbl {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+}
+
+.ts-kpi-val {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #0f2942;
+}
+
+.ts-kpi-sub {
+    font-size: 0.78rem;
+    color: #475569;
+}
+
+.ts-util-track {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 9999px;
+    overflow: hidden;
+    margin-top: 0.25rem;
+}
+
+.ts-util-fill {
+    height: 100%;
+    border-radius: 9999px;
+}
+
+.ts-main-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.ts-panel {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1rem 1.1rem;
+}
+
+.ts-panel__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.ts-panel__head h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f2942;
+}
+
+.ts-live-dot {
+    font-size: 0.7rem;
+    font-weight: 700;
+    background: #dcfce7;
+    color: #15803d;
+    padding: 0.15rem 0.5rem;
+    border-radius: 9999px;
+}
+
+.ts-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.ts-list-item,
+.ts-alert-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.65rem;
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+    border-radius: 0.5rem;
+}
+
+.ts-link-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #0369a1;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+}
+
+.ts-link-btn:hover {
+    text-decoration: underline;
+}
+
+.ts-item-sub {
+    margin: 0.1rem 0 0;
+    font-size: 0.76rem;
+    color: #64748b;
+}
+
+.ts-pill {
+    font-size: 0.7rem;
+    font-weight: 700;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 0.15rem 0.5rem;
+    border-radius: 9999px;
+}
+
+.ts-amt {
+    font-weight: 700;
+    color: #0f2942;
+}
+
+.ts-popular-section {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1rem 1.1rem;
+}
+
+.ts-dest-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.ts-empty-txt {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin: 0;
+}
+
+.ts-spinner-wrap {
+    position: relative;
+    min-height: 10rem;
+}
+
+.ts-error-banner {
+    background: #dc2626;
+    color: #ffffff;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+}

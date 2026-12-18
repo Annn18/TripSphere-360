@@ -1,0 +1,116 @@
+<template>
+    <div class="ts-support">
+        <header class="ts-sp-header">
+            <div>
+                <h2 class="ts-sp-title">Travel Support CRM</h2>
+                <p class="ts-sp-subtitle">
+                    Submit travel complaints, booking disputes, and cancellation requests backed by Salesforce Case SLA tracking.
+                </p>
+            </div>
+            <div class="ts-sp-controls">
+                <lightning-combobox
+                    label="Status Filter"
+                    variant="label-hidden"
+                    value={statusFilter}
+                    options={statusFilterOptions}
+                    onchange={handleFilterChange}
+                ></lightning-combobox>
+                <lightning-button
+                    label="Raise Support Case"
+                    icon-name="utility:case"
+                    variant="brand"
+                    onclick={handleOpenModal}
+                ></lightning-button>
+            </div>
+        </header>
+
+        <template lwc:if={isLoading}>
+            <div class="ts-spinner-wrap">
+                <lightning-spinner alternative-text="Loading support cases" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:if={errorMessage}>
+            <div class="ts-error-banner" role="alert">{errorMessage}</div>
+        </template>
+
+        <template lwc:if={hasCases}>
+            <div class="ts-case-list">
+                <template for:each={cases} for:item="c">
+                    <article key={c.Id} class="ts-case-card">
+                        <div class="ts-case-top">
+                            <div>
+                                <div class="ts-badges">
+                                    <span class="ts-case-num">#{c.CaseNumber}</span>
+                                    <span class="ts-cat-pill">{c.Travel_Issue_Category__c}</span>
+                                    <span class="ts-st-pill">{c.Status}</span>
+                                    <template lwc:if={c.IsEscalated}>
+                                        <span class="ts-esc-pill">Escalated</span>
+                                    </template>
+                                </div>
+                                <h3>{c.Subject}</h3>
+                                <p class="ts-sub">
+                                    Priority: {c.Priority}
+                                    <template lwc:if={c.tripName}> • Trip: {c.tripName}</template>
+                                    <template lwc:if={c.Escalation_Due_Date__c}> • SLA Due: {c.Escalation_Due_Date__c}</template>
+                                </p>
+                            </div>
+                            <div class="ts-case-actions">
+                                <template lwc:if={c.canEscalate}>
+                                    <lightning-button
+                                        label="Escalate"
+                                        variant="neutral"
+                                        data-id={c.Id}
+                                        onclick={handleEscalate}
+                                    ></lightning-button>
+                                </template>
+                                <template lwc:if={c.canClose}>
+                                    <lightning-button
+                                        label="Mark Resolved"
+                                        variant="brand"
+                                        data-id={c.Id}
+                                        onclick={handleResolve}
+                                    ></lightning-button>
+                                </template>
+                            </div>
+                        </div>
+                        <template lwc:if={c.Description}>
+                            <p class="ts-desc">{c.Description}</p>
+                        </template>
+                    </article>
+                </template>
+            </div>
+        </template>
+
+        <template lwc:elseif={showEmpty}>
+            <div class="ts-empty">
+                <p>No travel support cases found for the selected filter.</p>
+            </div>
+        </template>
+
+        <template lwc:if={isModalOpen}>
+            <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open slds-modal_small">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <lightning-button-icon icon-name="utility:close" alternative-text="Close" class="slds-modal__close" onclick={handleCloseModal}></lightning-button-icon>
+                        <h2 class="slds-modal__title">New Travel Support Request</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <template lwc:if={needsTripPicker}>
+                            <lightning-combobox label="Related Trip" value={form.Trip__c} options={tripOptions} data-field="Trip__c" onchange={handleFieldChange}></lightning-combobox>
+                        </template>
+                        <lightning-input class="slds-m-top_small" label="Subject" value={form.Subject} data-field="Subject" onchange={handleFieldChange} required></lightning-input>
+                        <lightning-combobox class="slds-m-top_small" label="Issue Category" value={form.Travel_Issue_Category__c} options={categoryOptions} data-field="Travel_Issue_Category__c" onchange={handleFieldChange}></lightning-combobox>
+                        <lightning-combobox class="slds-m-top_small" label="Priority" value={form.Priority} options={priorityOptions} data-field="Priority" onchange={handleFieldChange}></lightning-combobox>
+                        <lightning-textarea class="slds-m-top_small" label="Details" value={form.Description} data-field="Description" onchange={handleFieldChange} required></lightning-textarea>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button label="Cancel" onclick={handleCloseModal}></lightning-button>
+                        <lightning-button label="Submit Case" variant="brand" onclick={handleSaveCase} disabled={isBusy}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

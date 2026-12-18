@@ -1,0 +1,163 @@
+<template>
+    <div class="ts-matchmaker">
+        <header class="ts-mm-header">
+            <div>
+                <span class="ts-mm-badge">Rule-Based Recommendation Engine</span>
+                <h1 class="ts-mm-title">Smart Destination Matchmaker</h1>
+                <p class="ts-mm-subtitle">
+                    Enter your starting point, budget, trip duration, and preferences to calculate transparent suitability scores across destinations.
+                </p>
+            </div>
+        </header>
+
+        <section class="ts-mm-form-card">
+            <div class="ts-mm-grid">
+                <lightning-input
+                    label="Starting Location"
+                    placeholder="e.g., Delhi, Mumbai, Bengaluru"
+                    value={form.startingLocation}
+                    data-field="startingLocation"
+                    onchange={handleInputChange}
+                ></lightning-input>
+
+                <lightning-input
+                    type="number"
+                    label="Total Budget (INR)"
+                    value={form.budget}
+                    min="0"
+                    data-field="budget"
+                    onchange={handleNumberChange}
+                ></lightning-input>
+
+                <lightning-input
+                    type="number"
+                    label="Duration (Days)"
+                    value={form.durationDays}
+                    min="1"
+                    max="60"
+                    data-field="durationDays"
+                    onchange={handleNumberChange}
+                ></lightning-input>
+
+                <lightning-input
+                    type="number"
+                    label="Number of Travellers"
+                    value={form.travellerCount}
+                    min="1"
+                    max="50"
+                    data-field="travellerCount"
+                    onchange={handleNumberChange}
+                ></lightning-input>
+
+                <lightning-combobox
+                    label="Preferred Category"
+                    value={form.preferredCategory}
+                    options={categoryOptions}
+                    data-field="preferredCategory"
+                    onchange={handleInputChange}
+                ></lightning-combobox>
+
+                <lightning-combobox
+                    label="Preferred Weather"
+                    value={form.preferredWeather}
+                    options={weatherOptions}
+                    data-field="preferredWeather"
+                    onchange={handleInputChange}
+                ></lightning-combobox>
+            </div>
+
+            <div class="slds-m-top_medium">
+                <lightning-checkbox-group
+                    label="Travel Interests"
+                    options={interestOptions}
+                    value={form.interests}
+                    onchange={handleInterestsChange}
+                ></lightning-checkbox-group>
+            </div>
+
+            <div class="ts-mm-actions">
+                <lightning-button
+                    label="Find Best Matches"
+                    variant="brand"
+                    icon-name="utility:sparkles"
+                    onclick={handleRunMatchmaker}
+                    disabled={isLoading}
+                ></lightning-button>
+            </div>
+        </section>
+
+        <template lwc:if={isLoading}>
+            <div class="ts-spinner-wrap">
+                <lightning-spinner alternative-text="Calculating matches" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:if={errorMessage}>
+            <div class="ts-error-banner" role="alert">
+                <span>{errorMessage}</span>
+            </div>
+        </template>
+
+        <template lwc:if={hasResults}>
+            <div class="ts-mm-results-header">
+                <h2>Top Destination Matches</h2>
+                <span class="ts-engine-tag">{engineLabel}</span>
+            </div>
+
+            <div class="ts-mm-results">
+                <template for:each={results} for:item="match">
+                    <article key={match.destination.Id} class="ts-match-card">
+                        <div class="ts-match-card__score">
+                            <span class="ts-score-num">{match.suitabilityScore}%</span>
+                            <span class="ts-score-lbl">Match</span>
+                        </div>
+
+                        <div class="ts-match-card__body">
+                            <div class="ts-match-card__top">
+                                <div>
+                                    <h3>{match.destination.Name}</h3>
+                                    <p class="ts-match-loc">
+                                        {match.destination.City__c}, {match.destination.Country__c} • {match.destination.Category__c} • {match.destination.Ideal_Weather__c}
+                                    </p>
+                                </div>
+                                <div class="ts-match-budget">
+                                    <span class="ts-budget-lbl">Est. Group Budget</span>
+                                    <span class="ts-budget-val">
+                                        <lightning-formatted-number
+                                            value={match.estimatedBudget}
+                                            format-style="currency"
+                                            currency-code="INR"
+                                            maximum-fraction-digits="0"
+                                        ></lightning-formatted-number>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <p class="ts-match-reason">
+                                <strong>Why it matches:</strong> {match.reason}
+                            </p>
+
+                            <template lwc:if={match.suggestedActivities.length}>
+                                <div class="ts-match-activities">
+                                    <template for:each={match.suggestedActivities} for:item="act">
+                                        <span key={act} class="ts-act-pill">{act}</span>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+
+                        <div class="ts-match-card__cta">
+                            <lightning-button
+                                label="Create Trip"
+                                variant="brand"
+                                data-id={match.destination.Id}
+                                data-name={match.destination.Name}
+                                onclick={handleCreateTrip}
+                            ></lightning-button>
+                        </div>
+                    </article>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

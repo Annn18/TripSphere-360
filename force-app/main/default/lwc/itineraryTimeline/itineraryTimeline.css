@@ -1,0 +1,177 @@
+:host {
+    display: block;
+}
+
+.ts-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.ts-day-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1rem;
+}
+
+.ts-day-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #f1f5f9;
+    margin-bottom: 0.75rem;
+}
+
+.ts-day-badge {
+    display: inline-block;
+    background: #0f2942;
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.15rem 0.55rem;
+    border-radius: 9999px;
+    margin-bottom: 0.25rem;
+}
+
+.ts-day-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f2942;
+}
+
+.ts-day-date {
+    margin: 0.1rem 0 0;
+    font-size: 0.78rem;
+    color: #64748b;
+}
+
+.ts-day-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.ts-day-cost {
+    text-align: right;
+}
+
+.ts-day-cost__lbl {
+    display: block;
+    font-size: 0.7rem;
+    color: #64748b;
+}
+
+.ts-day-cost__val {
+    font-weight: 700;
+    color: #0d9488;
+}
+
+.ts-act-timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 1.25rem;
+    border-left: 2px solid #bae6fd;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.ts-act-item {
+    position: relative;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.6rem;
+    padding: 0.7rem 0.85rem;
+}
+
+.ts-act-item--alt {
+    border-style: dashed;
+    background: #fffbeb;
+}
+
+.ts-act-dot {
+    position: absolute;
+    left: -1.62rem;
+    top: 0.95rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #0ea5e9;
+    border: 2px solid #ffffff;
+}
+
+.ts-act-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.ts-act-time {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #0369a1;
+    margin-right: 0.5rem;
+}
+
+.ts-act-name {
+    color: #0f2942;
+    margin-right: 0.45rem;
+}
+
+.ts-act-cat {
+    font-size: 0.7rem;
+    background: #e2e8f0;
+    color: #334155;
+    padding: 0.1rem 0.45rem;
+    border-radius: 9999px;
+    margin-right: 0.35rem;
+}
+
+.ts-act-alt {
+    font-size: 0.7rem;
+    background: #fef3c7;
+    color: #b45309;
+    padding: 0.1rem 0.45rem;
+    border-radius: 9999px;
+}
+
+.ts-act-cost {
+    font-weight: 700;
+    color: #0f2942;
+}
+
+.ts-act-loc {
+    margin: 0.3rem 0 0;
+    font-size: 0.78rem;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.ts-act-desc {
+    margin: 0.25rem 0 0;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.ts-act-controls {
+    margin-top: 0.45rem;
+    display: flex;
+    gap: 0.25rem;
+}
+
+.ts-day-empty {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #64748b;
+    font-style: italic;
+}

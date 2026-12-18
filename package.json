@@ -1,0 +1,14 @@
+{
+  "name": "crm-sales-lead-management",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Salesforce DX CRM Sales & Lead Management Application",
+  "scripts": {
+    "lint": "eslint force-app/main/default/lwc",
+    "test": "sfdx-lwc-jest",
+    "test:unit": "sfdx-lwc-jest",
+    "test:unit:coverage": "sfdx-lwc-jest --coverage",
+    "prettier": "prettier --write \"**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,xml,yaml,yml}\"",
+    "prettier:verify": "prettier --check \"**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,xml,yaml,yml}\""
+  }
+}

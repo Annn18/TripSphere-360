@@ -1,0 +1,126 @@
+:host {
+    display: block;
+}
+
+.ts-support {
+    background: #f8fafc;
+    padding: 1rem;
+    border-radius: 0.75rem;
+}
+
+.ts-sp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.ts-sp-title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0f2942;
+}
+
+.ts-sp-subtitle {
+    margin: 0.2rem 0 0;
+    font-size: 0.85rem;
+    color: #475569;
+}
+
+.ts-sp-controls {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.ts-case-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.ts-case-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1rem;
+}
+
+.ts-case-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.ts-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.3rem;
+}
+
+.ts-case-num,
+.ts-cat-pill,
+.ts-st-pill,
+.ts-esc-pill {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.12rem 0.5rem;
+    border-radius: 9999px;
+}
+
+.ts-case-num { background: #0f2942; color: #ffffff; }
+.ts-cat-pill { background: #e0f2fe; color: #0369a1; }
+.ts-st-pill { background: #f1f5f9; color: #334155; }
+.ts-esc-pill { background: #fee2e2; color: #b91c1c; }
+
+.ts-case-top h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f2942;
+}
+
+.ts-sub {
+    margin: 0.15rem 0 0;
+    font-size: 0.78rem;
+    color: #64748b;
+}
+
+.ts-desc {
+    margin: 0.55rem 0 0;
+    font-size: 0.85rem;
+    color: #334155;
+}
+
+.ts-case-actions {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.ts-empty {
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 0.75rem;
+    padding: 2rem;
+    text-align: center;
+    color: #64748b;
+}
+
+.ts-spinner-wrap {
+    position: relative;
+    min-height: 8rem;
+}
+
+.ts-error-banner {
+    background: #dc2626;
+    color: #ffffff;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+}

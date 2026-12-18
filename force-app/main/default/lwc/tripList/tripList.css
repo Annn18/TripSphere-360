@@ -1,0 +1,150 @@
+:host {
+    display: block;
+}
+
+.ts-triplist {
+    background: #f8fafc;
+    padding: 1.25rem;
+    border-radius: 0.85rem;
+}
+
+.ts-tl-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.ts-tl-title {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #0f2942;
+}
+
+.ts-tl-subtitle {
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+.ts-tl-filters {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 0.9rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.ts-trip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.ts-trip-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    box-shadow: 0 2px 10px rgba(15, 41, 66, 0.06);
+}
+
+.ts-trip-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.ts-trip-card__title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f2942;
+}
+
+.ts-trip-card__dest {
+    margin: 0.15rem 0 0;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.ts-status-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+}
+
+.ts-status--planning { background: #e0f2fe; color: #0369a1; }
+.ts-status--confirmed { background: #ccfbf1; color: #0f766e; }
+.ts-status--ongoing { background: #fef3c7; color: #b45309; }
+.ts-status--completed { background: #dcfce7; color: #15803d; }
+.ts-status--cancelled { background: #fee2e2; color: #b91c1c; }
+
+.ts-trip-card__dates {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    color: #334155;
+}
+
+.ts-budget-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #475569;
+    margin-bottom: 0.35rem;
+}
+
+.ts-progress-track {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 9999px;
+    overflow: hidden;
+}
+
+.ts-progress-fill {
+    height: 100%;
+    border-radius: 9999px;
+}
+
+.ts-trip-card__actions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+.ts-spinner-wrap {
+    position: relative;
+    min-height: 8rem;
+}
+
+.ts-error-banner {
+    background: #dc2626;
+    color: #ffffff;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+}
+
+.ts-empty {
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 0.75rem;
+    padding: 2.5rem;
+    text-align: center;
+    color: #475569;
+}

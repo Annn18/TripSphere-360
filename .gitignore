@@ -1,0 +1,7 @@
+.sf/
+.sfdx/
+node_modules/
+coverage/
+.vscode/
+*.log
+.DS_Store

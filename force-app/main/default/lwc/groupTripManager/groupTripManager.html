@@ -1,0 +1,149 @@
+<template>
+    <div class="ts-group">
+        <header class="ts-gr-header">
+            <div>
+                <h2 class="ts-gr-title">Group Travel Collaboration</h2>
+                <p class="ts-gr-subtitle">
+                    Invite companions, manage roles &amp; sharing access, and vote on destinations &amp; activities.
+                </p>
+            </div>
+            <lightning-button
+                label="Invite Member"
+                icon-name="utility:adduser"
+                variant="brand"
+                onclick={handleOpenInvite}
+            ></lightning-button>
+        </header>
+
+        <template lwc:if={isLoading}>
+            <div class="ts-spinner-wrap">
+                <lightning-spinner alternative-text="Loading group workspace" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:if={errorMessage}>
+            <div class="ts-error-banner" role="alert">{errorMessage}</div>
+        </template>
+
+        <template lwc:if={hasData}>
+            <div class="ts-gr-grid">
+                <section class="ts-card">
+                    <h3>Trip Members ({workspace.members.length})</h3>
+                    <template lwc:if={workspace.members.length}>
+                        <ul class="ts-list">
+                            <template for:each={members} for:item="m">
+                                <li key={m.Id} class="ts-member-row">
+                                    <div>
+                                        <strong>{m.displayName}</strong>
+                                        <p class="ts-sub">{m.Member_Email__c} • Role: {m.Role__c}</p>
+                                    </div>
+                                    <div class="ts-member-actions">
+                                        <span class={m.statusClass}>{m.Invitation_Status__c}</span>
+                                        <lightning-button-icon
+                                            icon-name="utility:delete"
+                                            alternative-text="Remove member"
+                                            title="Remove member"
+                                            data-id={m.Id}
+                                            data-name={m.displayName}
+                                            onclick={handleRemoveMember}
+                                        ></lightning-button-icon>
+                                    </div>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+                    <template lwc:else>
+                        <p class="ts-muted">No group members yet. Invite companions to collaborate.</p>
+                    </template>
+                </section>
+
+                <section class="ts-card">
+                    <h3>Destination Poll</h3>
+                    <div class="ts-poll-input">
+                        <lightning-combobox
+                            label="Vote for Destination"
+                            value={selectedDestinationVote}
+                            options={destinationOptions}
+                            onchange={handleVoteDestChange}
+                        ></lightning-combobox>
+                        <lightning-button
+                            label="Cast Vote"
+                            variant="brand"
+                            onclick={handleCastDestinationVote}
+                            disabled={isBusy}
+                        ></lightning-button>
+                    </div>
+                    <template lwc:if={workspace.destinationVotes.length}>
+                        <ul class="ts-list slds-m-top_small">
+                            <template for:each={workspace.destinationVotes} for:item="dv">
+                                <li key={dv.destinationId} class="ts-vote-row">
+                                    <span>{dv.destinationName}</span>
+                                    <span class="ts-vote-pill">{dv.voteCount} vote(s)</span>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+                </section>
+            </div>
+
+            <section class="ts-card slds-m-top_medium">
+                <h3>Activity Voting ({workspace.activities.length})</h3>
+                <template lwc:if={workspace.activities.length}>
+                    <div class="ts-act-grid">
+                        <template for:each={activities} for:item="act">
+                            <div key={act.Id} class="ts-act-vote-card">
+                                <div>
+                                    <strong>{act.Name}</strong>
+                                    <p class="ts-sub">{act.Category__c} • {act.Location_Name__c}</p>
+                                </div>
+                                <lightning-button
+                                    label={act.voteLabel}
+                                    icon-name="utility:like"
+                                    variant={act.voteVariant}
+                                    data-id={act.Id}
+                                    onclick={handleToggleActivityVote}
+                                ></lightning-button>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+                <template lwc:else>
+                    <p class="ts-muted">Add activities in the Itinerary Builder to enable group voting.</p>
+                </template>
+            </section>
+        </template>
+
+        <template lwc:if={isInviteOpen}>
+            <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open slds-modal_small">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <lightning-button-icon
+                            icon-name="utility:close"
+                            alternative-text="Close"
+                            class="slds-modal__close"
+                            onclick={handleCloseInvite}
+                        ></lightning-button-icon>
+                        <h2 class="slds-modal__title">Invite Group Member</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-combobox
+                            label="Salesforce User (Optional — auto-grants sharing access)"
+                            value={inviteForm.User__c}
+                            options={userOptions}
+                            onchange={handleUserPick}
+                        ></lightning-combobox>
+                        <lightning-input class="slds-m-top_small" label="Member Name" value={inviteForm.Member_Name__c} data-field="Member_Name__c" onchange={handleInviteChange} required></lightning-input>
+                        <lightning-input class="slds-m-top_small" type="email" label="Member Email" value={inviteForm.Member_Email__c} data-field="Member_Email__c" onchange={handleInviteChange}></lightning-input>
+                        <lightning-combobox class="slds-m-top_small" label="Group Role" value={inviteForm.Role__c} options={roleOptions} data-field="Role__c" onchange={handleInviteChange}></lightning-combobox>
+                        <lightning-combobox class="slds-m-top_small" label="Invitation Status" value={inviteForm.Invitation_Status__c} options={statusOptions} data-field="Invitation_Status__c" onchange={handleInviteChange}></lightning-combobox>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button label="Cancel" onclick={handleCloseInvite}></lightning-button>
+                        <lightning-button label="Send Invite" variant="brand" onclick={handleSaveInvite} disabled={isBusy}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

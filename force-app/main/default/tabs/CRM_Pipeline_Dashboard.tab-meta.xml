@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>CRM Sales &amp; Lead Pipeline Dashboard</description>
+    <label>Lead Pipeline</label>
+    <lwcComponent>leadPipelineDashboard</lwcComponent>
+    <motif>Custom62: Chalkboard</motif>
+</CustomTab>

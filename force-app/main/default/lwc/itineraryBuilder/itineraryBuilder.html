@@ -1,0 +1,133 @@
+<template>
+    <div class="ts-builder">
+        <header class="ts-builder__header">
+            <div>
+                <h2 class="ts-builder__title">Dynamic Itinerary Builder</h2>
+                <p class="ts-builder__subtitle">
+                    Plan day-by-day activities, rearrange stops, and track estimated daily expenses.
+                </p>
+            </div>
+            <div class="ts-builder__actions">
+                <div class="ts-total-pill">
+                    <span>Itinerary Total:</span>
+                    <strong>
+                        <lightning-formatted-number
+                            value={totalEstimatedCost}
+                            format-style="currency"
+                            currency-code="INR"
+                            maximum-fraction-digits="0"
+                        ></lightning-formatted-number>
+                    </strong>
+                </div>
+                <lightning-button
+                    label="Generate Trip Days"
+                    icon-name="utility:date_time"
+                    onclick={handleGenerateDays}
+                    disabled={isBusy}
+                ></lightning-button>
+                <lightning-button
+                    label="Add Custom Day"
+                    icon-name="utility:add"
+                    variant="brand"
+                    onclick={handleAddDay}
+                    disabled={isBusy}
+                ></lightning-button>
+            </div>
+        </header>
+
+        <template lwc:if={isLoading}>
+            <div class="ts-spinner-wrap">
+                <lightning-spinner alternative-text="Loading itinerary" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:if={errorMessage}>
+            <div class="ts-error-banner" role="alert">{errorMessage}</div>
+        </template>
+
+        <div class="ts-builder__layout">
+            <div class="ts-builder__main">
+                <template lwc:if={hasDays}>
+                    <c-itinerary-timeline
+                        days={days}
+                        editable={isEditable}
+                        onaddactivity={handleOpenNewActivity}
+                        oneditactivity={handleOpenEditActivity}
+                        onmoveactivity={handleMoveActivity}
+                        ondeleteactivity={handleDeleteActivity}
+                    ></c-itinerary-timeline>
+                </template>
+                <template lwc:else>
+                    <div class="ts-empty">
+                        <p>No itinerary days created yet. Click <strong>Generate Trip Days</strong> to build your schedule automatically.</p>
+                    </div>
+                </template>
+            </div>
+
+            <template lwc:if={hasSuggestions}>
+                <aside class="ts-suggestions">
+                    <h3>Suggested Activities</h3>
+                    <p class="ts-suggestions__sub">Quick-add from destination highlights or save as an alternative.</p>
+                    <div class="ts-suggestions__list">
+                        <template for:each={suggestedActivities} for:item="sug">
+                            <div key={sug} class="ts-sug-item">
+                                <span>{sug}</span>
+                                <div class="ts-sug-btns">
+                                    <lightning-button
+                                        label="+ Add"
+                                        variant="base"
+                                        data-name={sug}
+                                        data-alt="false"
+                                        onclick={handleQuickAddSuggestion}
+                                    ></lightning-button>
+                                    <lightning-button
+                                        label="Alt"
+                                        variant="base"
+                                        data-name={sug}
+                                        data-alt="true"
+                                        onclick={handleQuickAddSuggestion}
+                                    ></lightning-button>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </aside>
+            </template>
+        </div>
+
+        <template lwc:if={isActivityModalOpen}>
+            <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open slds-modal_medium">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <lightning-button-icon
+                            icon-name="utility:close"
+                            alternative-text="Close"
+                            class="slds-modal__close"
+                            onclick={handleCloseActivityModal}
+                        ></lightning-button-icon>
+                        <h2 class="slds-modal__title">{activityModalTitle}</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <div class="ts-act-form-grid">
+                            <lightning-input label="Activity Name" value={activityForm.name} data-field="name" onchange={handleFormChange} required></lightning-input>
+                            <lightning-combobox label="Category" value={activityForm.category} options={categoryOptions} data-field="category" onchange={handleFormChange}></lightning-combobox>
+                            <lightning-input type="date" label="Date" value={activityForm.activityDate} data-field="activityDate" onchange={handleFormChange}></lightning-input>
+                            <lightning-input type="time" label="Start Time" value={activityForm.startTime} data-field="startTime" onchange={handleFormChange}></lightning-input>
+                            <lightning-input type="time" label="End Time" value={activityForm.endTime} data-field="endTime" onchange={handleFormChange}></lightning-input>
+                            <lightning-input label="Location" value={activityForm.locationName} data-field="locationName" onchange={handleFormChange}></lightning-input>
+                            <lightning-input type="number" label="Estimated Cost (INR)" value={activityForm.estimatedCost} min="0" data-field="estimatedCost" onchange={handleNumberChange}></lightning-input>
+                            <lightning-combobox label="Status" value={activityForm.status} options={statusOptions} data-field="status" onchange={handleFormChange}></lightning-combobox>
+                        </div>
+                        <lightning-textarea class="slds-m-top_small" label="Description" value={activityForm.description} data-field="description" onchange={handleFormChange}></lightning-textarea>
+                        <lightning-input class="slds-m-top_small" type="checkbox" label="Mark as Alternative Activity" checked={activityForm.isAlternative} data-field="isAlternative" onchange={handleCheckboxChange}></lightning-input>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button label="Cancel" onclick={handleCloseActivityModal}></lightning-button>
+                        <lightning-button label="Save Activity" variant="brand" onclick={handleSaveActivity} disabled={isBusy}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

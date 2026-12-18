@@ -1,0 +1,119 @@
+<template>
+    <div class="ts-timeline">
+        <template for:each={decoratedDays} for:item="day">
+            <section key={day.itinerary.Id} class="ts-day-card">
+                <header class="ts-day-card__header">
+                    <div>
+                        <span class="ts-day-badge">Day {day.itinerary.Day_Number__c}</span>
+                        <h3 class="ts-day-title">{day.itinerary.Title__c}</h3>
+                        <p class="ts-day-date">{day.itinerary.Itinerary_Date__c}</p>
+                    </div>
+                    <div class="ts-day-right">
+                        <div class="ts-day-cost">
+                            <span class="ts-day-cost__lbl">Day Est. Cost</span>
+                            <span class="ts-day-cost__val">
+                                <lightning-formatted-number
+                                    value={day.dayCost}
+                                    format-style="currency"
+                                    currency-code="INR"
+                                    maximum-fraction-digits="0"
+                                ></lightning-formatted-number>
+                            </span>
+                        </div>
+                        <template lwc:if={editable}>
+                            <lightning-button
+                                label="Add Activity"
+                                icon-name="utility:add"
+                                variant="neutral"
+                                data-day-id={day.itinerary.Id}
+                                data-day-date={day.itinerary.Itinerary_Date__c}
+                                onclick={handleAddActivity}
+                            ></lightning-button>
+                        </template>
+                    </div>
+                </header>
+
+                <template lwc:if={day.activities.length}>
+                    <ol class="ts-act-timeline">
+                        <template for:each={day.activities} for:item="act">
+                            <li key={act.id} class={act.itemClass}>
+                                <div class="ts-act-dot"></div>
+                                <div class="ts-act-content">
+                                    <div class="ts-act-top">
+                                        <div>
+                                            <span class="ts-act-time">{act.timeLabel}</span>
+                                            <strong class="ts-act-name">{act.name}</strong>
+                                            <span class="ts-act-cat">{act.category}</span>
+                                            <template lwc:if={act.isAlternative}>
+                                                <span class="ts-act-alt">Alternative Option</span>
+                                            </template>
+                                        </div>
+                                        <span class="ts-act-cost">
+                                            <lightning-formatted-number
+                                                value={act.estimatedCost}
+                                                format-style="currency"
+                                                currency-code="INR"
+                                                maximum-fraction-digits="0"
+                                            ></lightning-formatted-number>
+                                        </span>
+                                    </div>
+                                    <template lwc:if={act.locationName}>
+                                        <p class="ts-act-loc">
+                                            <lightning-icon icon-name="utility:checkin" size="xx-small"></lightning-icon>
+                                            <span>{act.locationName}</span>
+                                        </p>
+                                    </template>
+                                    <template lwc:if={act.description}>
+                                        <p class="ts-act-desc">{act.description}</p>
+                                    </template>
+                                    <template lwc:if={editable}>
+                                        <div class="ts-act-controls">
+                                            <lightning-button-icon
+                                                icon-name="utility:up"
+                                                alternative-text="Move up"
+                                                title="Move up"
+                                                disabled={act.isFirst}
+                                                data-day-id={day.itinerary.Id}
+                                                data-id={act.id}
+                                                data-dir="up"
+                                                onclick={handleMove}
+                                            ></lightning-button-icon>
+                                            <lightning-button-icon
+                                                icon-name="utility:down"
+                                                alternative-text="Move down"
+                                                title="Move down"
+                                                disabled={act.isLast}
+                                                data-day-id={day.itinerary.Id}
+                                                data-id={act.id}
+                                                data-dir="down"
+                                                onclick={handleMove}
+                                            ></lightning-button-icon>
+                                            <lightning-button-icon
+                                                icon-name="utility:edit"
+                                                alternative-text="Edit"
+                                                title="Edit activity"
+                                                data-id={act.id}
+                                                onclick={handleEdit}
+                                            ></lightning-button-icon>
+                                            <lightning-button-icon
+                                                icon-name="utility:delete"
+                                                alternative-text="Delete"
+                                                title="Delete activity"
+                                                data-id={act.id}
+                                                data-name={act.name}
+                                                onclick={handleDelete}
+                                            ></lightning-button-icon>
+                                        </div>
+                                    </template>
+                                </div>
+                            </li>
+                        </template>
+                    </ol>
+                </template>
+                <template lwc:else>
+                    <p class="ts-day-empty">No activities planned for this day yet.</p>
+                </template>
+            </section>
+        </template>
+    </div>
+</template>

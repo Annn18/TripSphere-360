@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Positive_Package_Price_And_Duration</fullName>
+    <active>true</active>
+    <description>Package base price and duration must be positive.</description>
+    <errorConditionFormula>OR(Base_Price__c &lt;= 0, Duration_Days__c &lt;= 0)</errorConditionFormula>
+    <errorMessage>Base Price and Duration (Days) must be greater than zero.</errorMessage>
+</ValidationRule>

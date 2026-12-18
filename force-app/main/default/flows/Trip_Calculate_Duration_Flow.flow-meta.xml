@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <assignments>
+        <name>Set_Trip_Duration</name>
+        <label>Set Trip Duration</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Duration_Days__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>CalculatedDurationFormula</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Before-save flow that calculates inclusive trip duration in days from Start Date and End Date.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>CalculatedDurationFormula</name>
+        <dataType>Number</dataType>
+        <expression>IF(AND(NOT(ISBLANK({!$Record.Start_Date__c})), NOT(ISBLANK({!$Record.End_Date__c})), {!$Record.End_Date__c} &gt;= {!$Record.Start_Date__c}), ({!$Record.End_Date__c} - {!$Record.Start_Date__c}) + 1, 1)</expression>
+        <scale>0</scale>
+    </formulas>
+    <interviewLabel>Trip Calculate Duration Flow {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Trip Calculate Duration</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_Trip_Duration</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Start_Date__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>End_Date__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Trip__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,142 @@
+.dashboard-shell {
+    padding: 0.5rem;
+}
+
+.dashboard-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: #ffffff;
+    border: 1px solid #dddbda;
+    border-radius: 0.5rem;
+}
+
+.header-title-group {
+    display: flex;
+    align-items: center;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.75rem;
+}
+
+.kpi-card {
+    background: #ffffff;
+    border: 1px solid #dddbda;
+    border-top: 3px solid #0176d3;
+    border-radius: 0.5rem;
+    padding: 0.9rem 1rem;
+}
+
+.kpi-card--hot {
+    border-top-color: #ba0517;
+}
+
+.kpi-card--alert {
+    border-top-color: #dd7a01;
+}
+
+.kpi-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #706e6b;
+}
+
+.kpi-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #032d60;
+    margin: 0.2rem 0;
+}
+
+.kpi-sub {
+    font-size: 0.75rem;
+    color: #706e6b;
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: flex-end;
+}
+
+.filter-search {
+    flex: 2 1 240px;
+}
+
+.filter-select {
+    flex: 1 1 160px;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+.lead-link {
+    font-weight: 600;
+    color: #0176d3;
+    text-decoration: none;
+}
+
+.lead-link:hover {
+    text-decoration: underline;
+}
+
+.stage-cell {
+    min-width: 170px;
+}
+
+.score-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.score-num {
+    font-weight: 700;
+    color: #032d60;
+}
+
+.tier-badge {
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.tier-hot {
+    background: #feded8;
+    color: #ba0517;
+}
+
+.tier-warm {
+    background: #fef1cd;
+    color: #8c4b02;
+}
+
+.tier-cold {
+    background: #eef4ff;
+    color: #014486;
+}
+
+.selected-row {
+    background-color: #f3f8ff;
+}
+
+.detail-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}

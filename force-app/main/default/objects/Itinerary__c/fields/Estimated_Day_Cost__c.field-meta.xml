@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Estimated_Day_Cost__c</fullName>
+    <label>Estimated Day Cost</label>
+    <summarizedField>Activity__c.Estimated_Cost__c</summarizedField>
+    <summaryForeignKey>Activity__c.Itinerary__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <type>Summary</type>
+</CustomField>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Preferred_Travel_Category__c</fullName>
+    <label>Preferred Travel Category</label>
+    <required>false</required>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Mountains</fullName>
+                <default>true</default>
+                <label>Mountains</label>
+            </value>
+            <value>
+                <fullName>Beaches</fullName>
+                <default>false</default>
+                <label>Beaches</label>
+            </value>
+            <value>
+                <fullName>Adventure</fullName>
+                <default>false</default>
+                <label>Adventure</label>
+            </value>
+            <value>
+                <fullName>Historical Places</fullName>
+                <default>false</default>
+                <label>Historical Places</label>
+            </value>
+            <value>
+                <fullName>Wildlife</fullName>
+                <default>false</default>
+                <label>Wildlife</label>
+            </value>
+            <value>
+                <fullName>Religious Tourism</fullName>
+                <default>false</default>
+                <label>Religious Tourism</label>
+            </value>
+            <value>
+                <fullName>Relaxation</fullName>
+                <default>false</default>
+                <label>Relaxation</label>
+            </value>
+            <value>
+                <fullName>Budget Travel</fullName>
+                <default>false</default>
+                <label>Budget Travel</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <type>Picklist</type>
+</CustomField>
