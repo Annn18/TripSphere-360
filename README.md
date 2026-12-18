@@ -157,17 +157,21 @@ Full schema and sharing details are documented in [docs/DATA_MODEL.md](docs/DATA
 
 ## 8. Screenshots
 
-> Replace the placeholder paths below with captured screenshots from your org (`docs/screenshots/...`).
+No screenshots are currently available in `docs/screenshots/` (`docs/screenshots/` has not been populated yet). Capture the following views from Lightning Experience (`sf org open -o my-org` -> App Launcher -> **TripSphere 360**) and save them under `docs/screenshots/` to complete the gallery:
 
-| Feature | Preview |
-| --- | --- |
-| **TripSphere 360 Home Dashboard** | `![Home Dashboard](docs/screenshots/home-dashboard.png)` |
-| **Destination Explorer & Packages** | `![Destination Explorer](docs/screenshots/destination-explorer.png)` |
-| **Smart Destination Matchmaker** | `![Smart Matchmaker](docs/screenshots/smart-matchmaker.png)` |
-| **Dynamic Itinerary Builder & Timeline** | `![Itinerary Builder](docs/screenshots/itinerary-builder.png)` |
-| **Journey Optimizer Map** | `![Journey Map](docs/screenshots/journey-map.png)` |
-| **Group Collaboration & Expense Splitter** | `![Expense Splitter](docs/screenshots/expense-splitter.png)` |
-| **Travel Analytics & Executive Dashboard** | `![Executive Dashboard](docs/screenshots/executive-dashboard.png)` |
+| Expected Filename | Screen / Component | Suggested Caption | Status |
+| --- | --- | --- | --- |
+| `docs/screenshots/home-dashboard.png` | `TripSphere_Home` (`tripSphereDashboard`) | TripSphere 360 Home Command Center with KPIs, Upcoming Trips, Bookings, and Live Alerts | Needed |
+| `docs/screenshots/destination-explorer.png` | `Destination_Explorer` (`destinationExplorer`, `destinationCard`) | Destination Explorer with search, category/season/budget filters, and package details | Needed |
+| `docs/screenshots/smart-matchmaker.png` | `Smart_Matchmaker` (`destinationRecommendation`) | Rule-Based Smart Destination Matchmaker suitability scoring results | Needed |
+| `docs/screenshots/my-trips.png` | `My_Trips` (`tripList`, `tripCreator`) | Trip directory showing Upcoming/Completed filters and budget progress bars | Needed |
+| `docs/screenshots/itinerary-builder.png` | `Trip_Record_Page` (`tripDetails`, `itineraryBuilder`, `itineraryTimeline`) | Dynamic Day-Wise Itinerary Builder with activity reordering and suggested highlights | Needed |
+| `docs/screenshots/journey-map.png` | `Trip_Record_Page` (`journeyMap`) | Journey Optimizer interactive `lightning-map` and suggested stop order | Needed |
+| `docs/screenshots/booking-manager.png` | `Bookings_Hub` (`bookingManager`) | Booking Management ledger tracking simulated reservations and status audit history | Needed |
+| `docs/screenshots/group-expense-splitter.png` | `Trip_Record_Page` (`groupTripManager`, `expenseTracker`, `expenseSplitter`) | Group Travel Collaboration, voting, and Smart Expense Splitter settlement plan | Needed |
+| `docs/screenshots/weather-assistant.png` | `Trip_Record_Page` (`weatherPanel`) | Weather-Aware Travel Assistant 5-day forecast and activity recommendations | Needed |
+| `docs/screenshots/travel-sos-wallet-support.png` | `Trip_Record_Page` & `Travel_Support_Hub` (`travelSOS`, `travelWallet`, `travelSupport`) | Travel SOS Contacts, Digital Travel Wallet (Salesforce Files), and Support CRM Cases | Needed |
+| `docs/screenshots/executive-analytics.png` | `Travel_Analytics` & `TripSphere_360_Executive_Dashboard` | Manager Travel Analytics LWC and Salesforce Executive Dashboard | Needed |
 
 ---
 
