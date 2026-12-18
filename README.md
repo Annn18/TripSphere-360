@@ -157,21 +157,23 @@ Full schema and sharing details are documented in [docs/DATA_MODEL.md](docs/DATA
 
 ## 8. Screenshots
 
-No screenshots are currently available in `docs/screenshots/` (`docs/screenshots/` has not been populated yet). Capture the following views from Lightning Experience (`sf org open -o my-org` -> App Launcher -> **TripSphere 360**) and save them under `docs/screenshots/` to complete the gallery:
+### 1. TripSphere 360 Home Command Center
+![TripSphere 360 Home Dashboard](docs/screenshots/home-dashboard.png)
+*Home dashboard (`tripSphereDashboard`) displaying live Salesforce KPIs (2 trips, 2 upcoming bookings, ₹12,000 expenses, 19% budget utilization), Upcoming Trips, Upcoming Bookings, Recent Planned Activities, and real-time Travel Alerts.*
 
-| Expected Filename | Screen / Component | Suggested Caption | Status |
-| --- | --- | --- | --- |
-| `docs/screenshots/home-dashboard.png` | `TripSphere_Home` (`tripSphereDashboard`) | TripSphere 360 Home Command Center with KPIs, Upcoming Trips, Bookings, and Live Alerts | Needed |
-| `docs/screenshots/destination-explorer.png` | `Destination_Explorer` (`destinationExplorer`, `destinationCard`) | Destination Explorer with search, category/season/budget filters, and package details | Needed |
-| `docs/screenshots/smart-matchmaker.png` | `Smart_Matchmaker` (`destinationRecommendation`) | Rule-Based Smart Destination Matchmaker suitability scoring results | Needed |
-| `docs/screenshots/my-trips.png` | `My_Trips` (`tripList`, `tripCreator`) | Trip directory showing Upcoming/Completed filters and budget progress bars | Needed |
-| `docs/screenshots/itinerary-builder.png` | `Trip_Record_Page` (`tripDetails`, `itineraryBuilder`, `itineraryTimeline`) | Dynamic Day-Wise Itinerary Builder with activity reordering and suggested highlights | Needed |
-| `docs/screenshots/journey-map.png` | `Trip_Record_Page` (`journeyMap`) | Journey Optimizer interactive `lightning-map` and suggested stop order | Needed |
-| `docs/screenshots/booking-manager.png` | `Bookings_Hub` (`bookingManager`) | Booking Management ledger tracking simulated reservations and status audit history | Needed |
-| `docs/screenshots/group-expense-splitter.png` | `Trip_Record_Page` (`groupTripManager`, `expenseTracker`, `expenseSplitter`) | Group Travel Collaboration, voting, and Smart Expense Splitter settlement plan | Needed |
-| `docs/screenshots/weather-assistant.png` | `Trip_Record_Page` (`weatherPanel`) | Weather-Aware Travel Assistant 5-day forecast and activity recommendations | Needed |
-| `docs/screenshots/travel-sos-wallet-support.png` | `Trip_Record_Page` & `Travel_Support_Hub` (`travelSOS`, `travelWallet`, `travelSupport`) | Travel SOS Contacts, Digital Travel Wallet (Salesforce Files), and Support CRM Cases | Needed |
-| `docs/screenshots/executive-analytics.png` | `Travel_Analytics` & `TripSphere_360_Executive_Dashboard` | Manager Travel Analytics LWC and Salesforce Executive Dashboard | Needed |
+### 2. Destination Explorer
+![TripSphere 360 Destination Explorer](docs/screenshots/destination-explorer.png)
+*Interactive Destination Explorer (`destinationExplorer` and `destinationCard`) showing all 8 seeded destinations with search, Category/Region/Best Season/Max Budget filters, Popular toggle, and activity tags.*
+
+### 3. Smart Destination Matchmaker
+![TripSphere 360 Smart Destination Matchmaker](docs/screenshots/Smart%20Matchmaker.png)
+*Rule-based Smart Destination Matchmaker (`destinationRecommendation`) capturing starting location, total budget, duration, traveller count, category, weather preference, and travel interests.*
+
+### 4. Travel Analytics & Manager Insights
+![TripSphere 360 Travel Analytics](docs/screenshots/Travel%20Analytics..png)
+*Manager analytics view (`travelAnalytics`) aggregating total trips, confirmed bookings, cancellation rate, confirmed revenue, average trip budget, expenses by category, trips by status, and most popular destinations.*
+
+> Additional optional views (`My Trips`, `Dynamic Itinerary Builder`, `Journey Map`, `Bookings Hub`, `Group & Expense Splitter`, `Weather Assistant`, `Travel SOS`, `Digital Travel Wallet`, and `Travel Support Hub`) can be captured and added to `docs/screenshots/` anytime.
 
 ---
 
